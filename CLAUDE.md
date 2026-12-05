@@ -78,3 +78,4 @@ Claude Code（クラウド）のセッションには Google の認証情報を�
 - `.claude/skills/flight-search/` — Chrome で Skyscanner と航空会社の公式サイトを見て航空券を調べる
 - `.claude/skills/bus-search/` — Chrome でバス・鉄道の公式サイトと予約サイトを見比べて陸路を調べる
 - `.claude/skills/hostel-search/` — Chrome で Google マップを使い、1名で泊まれる安いホステルを調べる
+- `.claude/skills/life-import/` — 年・月の活動と意思決定を複数の源から出典つきで抜き出し、総括して `archive/<YYYY>/` に置く

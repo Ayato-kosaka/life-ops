@@ -9,8 +9,11 @@ node tools/lifelog/lifelog.mjs dupes    <ledger.jsonl...> [--min 0.3]   # 源を
 node tools/lifelog/lifelog.mjs merge    <ledger.jsonl...> --out merged.jsonl [--resolve resolve.json] [--year 2026]
 node tools/lifelog/lifelog.mjs coverage <merged.jsonl> --year 2026  # 月 × 領域の件数と空白（Markdown）
 node tools/lifelog/lifelog.mjs render   <merged.jsonl> --year 2026 --out <dir> [--max-sensitivity private]
-node tools/lifelog/lifelog.mjs filter   <ledger.jsonl...> --max-sensitivity public [--out <file>]  # 公開してよいものだけ
+node tools/lifelog/lifelog.mjs filter   <ledger.jsonl...> --max-sensitivity public [--hold-travel <from>..<to>] [--out <file>]
+                                                                     # 公開してよいものだけ（--hold-travel: その期間の旅・移動は保留）
 node tools/lifelog/lifelog.mjs public-check <file...>                # 公開前の検査（金額・連絡先・番号・private/secret）
+node tools/lifelog/lifelog.mjs cite-check <file.md...> --ledger merged.jsonl [--public public.jsonl] [--strip]
+                                                                     # 文書が引く [id] が ledger にあるか・公開版が非公開を引いていないか
 
 tools/lifelog/archive.sh publish <work-dir> <YYYY>     # 検査して archive/<YYYY>/ に置く（private・secret は暗号化）
 tools/lifelog/archive.sh open <YYYY> <out-dir> [paths] # 暗号化したものを Actions で復号して受け取る
@@ -18,7 +21,9 @@ tools/lifelog/archive.sh copy-to-drive <YYYY>          # 全体版の成果物�
 ```
 
 `publish` の `<work-dir>` は `ledger/`（源ごとの `*.jsonl` `*.coverage.md` `*.questions.md`、`merged.jsonl`、`resolve.json`）・
-`review/`（全体版）・`review-public/`（公開版）。置く先の形は `governance/life-archive.md`。
+`review/`（全体版）・`review-public/`（公開版）・`README.md`（その年の源の表と入口）。置く先の形は `governance/life-archive.md`。
+`review/` と `review-public/` は `.claude/skills/life-import/assemble.py` で組み立てる。
+旅・移動の出来事と予定のうち、置く日の前後 14 日にかかるものは平文に出さない（`HOLD_TRAVEL=<from>..<to>` で変えられる）。
 
 ## 重複の扱い
 

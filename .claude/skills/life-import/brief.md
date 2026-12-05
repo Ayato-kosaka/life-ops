@@ -1,6 +1,6 @@
 # 抽出の依頼文（源ごとにエージェントへ渡す型）
 
-`<...>` を埋めて、源ごとに 1 本ずつ渡す。大きい源は期間で割る（配信の議事録は上期・下期）。
+`<...>` を埋めて、源ごとに 1 本ずつ渡す（`<REPO>` はこのリポジトリの絶対パス）。大きい源は期間で割る（配信の議事録は上期・下期）。
 
 ---
 
@@ -12,12 +12,12 @@ ledger（JSONL）にする。あとで別の源と突き合わせて、年表・
 source_key: `<source_key>`
 
 ## 形
-`/home/user/life-ops/tools/lifelog/schema.json` と `/home/user/life-ops/governance/life-archive.md` の「レコードの決まり」を最初に読み、その通りに書く。
+`<REPO>/tools/lifelog/schema.json` と `<REPO>/governance/life-archive.md` の「レコードの決まり」を最初に読み、その通りに書く。
 1 レコード = 1 つの事実・発言・推測。kind（何か）と area（何について）は schema の enum から選ぶ。
 
 出力は `<作業ディレクトリ>/<source_key>.jsonl`・`<source_key>.coverage.md`（月 × 領域の件数・読んだ範囲・読めなかったもの）・
 `<source_key>.questions.md`（本人に聞くこと。重要度順、根拠の ref と選択肢つき）。
-終える前に `node /home/user/life-ops/tools/lifelog/lifelog.mjs validate <file>` でエラーを 0 にする（金額と plan=done の注意も直す）。
+終える前に `node <REPO>/tools/lifelog/lifelog.mjs validate <file>` でエラーを 0 にする（金額と plan=done の注意も直す）。
 
 ## 決まり（とくに間違えやすいもの）
 - quote は原文のまま（200 字以内）。summary に推測を混ぜない。推測は別レコード（epistemic=ai_inference）

@@ -42,6 +42,8 @@ Commands:
                                           --id 指定時はそのファイルを更新（--name でリネームも可）
   find    (--name <完全一致> | --contains <部分一致>) [--parent <id>] [--mime <mime>] [--mine]
           [--modified-after <RFC3339>]    フォルダを問わず探す（--mine は自分が持ち主のものだけ）
+  join    --folder <id> [--path a/b] --name <name>
+                                          <name>.part-NNN を番号順につないで <name> に put し、part をゴミ箱へ
   mkdir   --folder <id> --path a/b        フォルダを作成（既存なら再利用、mkdir -p 相当）
   trash   --id <id>                       ゴミ箱へ移動
   auth    [--code <code or redirected URL>]
@@ -284,6 +286,22 @@ const commands = {
       pageToken = body.nextPageToken;
     } while (pageToken);
     return files;
+  },
+
+  async join(opts) {
+    const name = need(opts, "name");
+    const parent = await resolveFolder(need(opts, "folder"), opts.path);
+    const parts = (await list(parent, ` and name contains '${escapeQ(name)}.part-'`))
+      .filter((f) => /\.part-\d+$/.test(f.name) && f.name.startsWith(`${name}.part-`))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    if (!parts.length) fail(`${name}.part-NNN が見つかりません`);
+    const bufs = [];
+    for (const f of parts) bufs.push(Buffer.from(await (await api(`${API}/files/${f.id}?${qs({ alt: "media" })}`)).arrayBuffer()));
+    const tmp = `${process.env.RUNNER_TEMP || "/tmp"}/gdrive-join-${Date.now()}`;
+    await writeFile(tmp, Buffer.concat(bufs));
+    const result = await commands.put({ _: [tmp], folder: parent, name, mime: opts.mime });
+    for (const f of parts) await commands.trash({ id: f.id });
+    return { ...result, joinedParts: parts.length };
   },
 
   async mkdir(opts) {

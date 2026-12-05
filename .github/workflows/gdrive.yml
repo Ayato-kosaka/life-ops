@@ -12,7 +12,7 @@ on:
     inputs:
       command:
         type: choice
-        options: [ls, find, stat, get, put, mkdir, trash]
+        options: [ls, find, stat, get, put, join, mkdir, trash]
       folder:
         description: 起点フォルダID（My Drive 直下は root）
         default: ""

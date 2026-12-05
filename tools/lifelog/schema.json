@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "life-ops/tools/lifelog/schema.json",
+  "title": "lifelog record v1",
+  "description": "人生ログ ledger の1レコード（JSONL の1行）。1レコード = 1つの事実・発言・推測。governance/life-archive.md の決まりに従う。",
+  "type": "object",
+  "required": ["id", "date", "date_precision", "kind", "area", "title", "summary", "epistemic", "sources", "sensitivity", "confidence"],
+  "properties": {
+    "id": { "type": "string", "description": "<source_key>-<連番>。統合後は L<年>-<8桁>" },
+    "date": { "type": "string", "description": "YYYY-MM-DD / YYYY-MM / YYYY / YYYY-MM-DD..YYYY-MM-DD / unknown" },
+    "date_precision": { "enum": ["day", "month", "year", "range", "unknown"] },
+    "kind": {
+      "enum": ["event", "activity", "achievement", "metric", "decision", "knowledge", "failure", "lesson",
+               "value_shift", "health", "todo", "goal", "plan", "idea", "memory"]
+    },
+    "area": {
+      "enum": ["work", "product", "streaming", "travel", "life", "health", "finance", "legal", "learning",
+               "relationships", "hobby", "tools"]
+    },
+    "project": { "type": ["string", "null"] },
+    "title": { "type": "string", "maxLength": 60 },
+    "summary": { "type": "string" },
+    "epistemic": { "enum": ["fact", "self_statement", "ai_inference"],
+                   "description": "記録された事実 / 本人の発言・記述 / AI の推測" },
+    "status": { "enum": ["planned", "in_progress", "done", "abandoned", "unknown", null],
+                "description": "goal / plan / todo / idea では必須。予定を done にするには実行の証拠が要る" },
+    "metrics": { "type": "array", "items": { "type": "object", "required": ["name", "value"],
+                 "properties": { "name": { "type": "string" }, "value": {}, "unit": { "type": "string" } } } },
+    "decision": { "type": "object", "properties": {
+      "question": { "type": "string" }, "chosen": { "type": "string" },
+      "alternatives": { "type": "array", "items": { "type": "string" } },
+      "reason": { "type": "string" }, "decided_by": { "type": "string" }, "supersedes": { "type": "string" } } },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["type", "ref"],
+                 "properties": { "type": { "type": "string" }, "ref": { "type": "string" },
+                                 "date": { "type": "string" }, "quote": { "type": "string", "maxLength": 400 } } } },
+    "people": { "type": "array", "items": { "type": "string" }, "description": "役割で書く。実名を書かない" },
+    "sensitivity": { "enum": ["public", "private", "secret"],
+                     "description": "public=公開してよい / private=健康・家族・恋愛・内面 / secret=金額・口座・他人の素性" },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "merged_from": { "type": "array", "items": { "type": "string" }, "description": "統合後のみ。元レコードの id" },
+    "variants": { "type": "array", "description": "統合後のみ。源ごとに食い違う記述を消さずに残す" }
+  }
+}

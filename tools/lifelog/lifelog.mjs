@@ -18,10 +18,14 @@ Commands:
   render   <ledger.jsonl> --year 2026 --out <dir> [--max-sensitivity private]
                                              年表・月別・目標・意思決定・学び・未完了・空白・質問の下書きを書き出す
   filter   <ledger.jsonl...> --max-sensitivity public [--hold-travel YYYY-MM-DD..YYYY-MM-DD] [--out <file>]
-           --hold-travel: 旅・移動（area=travel）の出来事・予定のうち、その期間にかかるものを出さない
-                          （いまの居場所と直近の行き先を公開しないため。成果・数値・知識・学びは出す）
-                                             重さが上限以下のレコードだけを出す（公開用の ledger を作る）
+                                             重さが上限以下のレコードだけを出す（公開用の ledger を作る）。
+                                             --hold-travel: 旅・移動（area=travel）の出来事・予定のうち、その期間にかかるものも出さない
+                                             （いまの居場所と直近の行き先を公開しないため。成果・数値・知識・学びは出す）
   public-check <file...>                     公開してはいけないもの（金額・連絡先・口座らしき数字・private/secret）を探す
+  cite-check <file.md...> --ledger <merged.jsonl> [--public <public.jsonl>] [--strip]
+                                             文書が引く [id] が ledger にあるかを確かめる（源の id が統合で消えていないか）。
+                                             --public: 公開版が公開しないレコードを引いていないかも見る。
+                                             --strip: 公開しないレコードを指す [id] を文書から外す（本文は残す）
 
 resolve.json: {"merge": [["id1","id2",...], ...],      同じ事実を束ねる
                "link": [["予定や目標のid","実績のid"], ...],   別の事実として残し、互いに link: タグで結ぶ
@@ -553,9 +557,42 @@ async function cmdPublicCheck(opts) {
   if (hits) process.exitCode = 1;
 }
 
+// ---------- cite-check ----------
+
+const CITE = /\[((?:[a-z]+(?:-[a-z0-9]+)*-\d{4})|L\d{4}-[0-9a-f]{8})\]/g;
+
+async function cmdCiteCheck(opts) {
+  if (!opts._.length) fail("確かめる文書を指定してください");
+  const ledger = await readAll([opts.ledger ?? fail("--ledger を指定してください")]);
+  const ids = new Set(ledger.map((r) => r.id));
+  const alias = new Map();
+  for (const r of ledger) for (const m of r.merged_from || []) alias.set(m, r.id);
+  const pub = opts.public ? new Set((await readAll([opts.public])).map((r) => r.id)) : null;
+  let bad = 0;
+  for (const f of opts._) {
+    let text = await readFile(f, "utf8");
+    const missing = new Set(), merged = new Set(), hidden = new Set();
+    for (const [, id] of text.matchAll(CITE)) {
+      if (!ids.has(id)) (alias.has(id) ? merged : missing).add(id);
+      else if (pub && !pub.has(id)) hidden.add(id);
+    }
+    for (const [label, set] of [["ledger に無い", missing], ["統合で別の id になった（引き直す）", merged], ["公開しないレコード", hidden]]) {
+      if (set.size) { console.log(`${f}: ${label} ${set.size} 件: ${[...set].slice(0, 12).join(" ")}`); bad += set.size; }
+    }
+    if (opts.strip && pub && hidden.size) {
+      text = text.replace(CITE, (m, id) => (hidden.has(id) ? "" : m));
+      await writeFile(f, text);
+      console.log(`${f}: 公開しないレコードの [id] を ${hidden.size} 種類外しました`);
+      bad -= hidden.size;
+    }
+  }
+  console.log(`引用の確認: ${bad} 件`);
+  if (bad) process.exitCode = 1;
+}
+
 // ---------- main ----------
 
-const commands = { validate: cmdValidate, dupes: cmdDupes, merge: cmdMerge, coverage: cmdCoverage, render: cmdRender, filter: cmdFilter, "public-check": cmdPublicCheck };
+const commands = { validate: cmdValidate, dupes: cmdDupes, merge: cmdMerge, coverage: cmdCoverage, render: cmdRender, filter: cmdFilter, "public-check": cmdPublicCheck, "cite-check": cmdCiteCheck };
 const { command, opts } = parseArgs(process.argv.slice(2));
 if (!command || command === "help" || !commands[command]) {
   console.log(HELP);

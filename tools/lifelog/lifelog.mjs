@@ -24,7 +24,7 @@ Commands:
 resolve.json: {"merge": [["id1","id2",...], ...],      同じ事実を束ねる
                "link": [["予定や目標のid","実績のid"], ...],   別の事実として残し、互いに link: タグで結ぶ
                "keep_apart": [["id1","id2"], ...],     自動で束ねない
-               "milestone": ["id", ...]}              年表に載せる節目（統合後のレコードに @timeline タグ）`;
+               "milestone": ["id", ...]}              年表に載せる節目（源の id でも統合後の id でも可。@timeline タグが付く）`;
 
 // ---------- 共通 ----------
 
@@ -296,11 +296,6 @@ async function cmdMerge(opts) {
     const idx = ids.map((id) => index.get(id) ?? fail(`resolve.json の id が見つかりません: ${id}`));
     for (let k = 1; k < idx.length; k++) uf.union(idx[0], idx[k]);
   }
-  // 年表に載せる節目（AI か人が選ぶ）。統合後のレコードに milestone タグを付ける
-  for (const id of resolve.milestone || []) {
-    const r = recs[index.get(id) ?? fail(`resolve.json の id が見つかりません: ${id}`)];
-    r.tags = [...new Set([...(r.tags || []), TIMELINE_TAG])];
-  }
   for (const [a, b] of resolve.link || []) {
     const ra = recs[index.get(a) ?? fail(`resolve.json の id が見つかりません: ${a}`)];
     const rb = recs[index.get(b) ?? fail(`resolve.json の id が見つかりません: ${b}`)];
@@ -321,6 +316,12 @@ async function cmdMerge(opts) {
   for (const m of merged) {
     m.tags = (m.tags || []).map((t) => t.startsWith("link:") && toNew.has(t.slice(5)) ? `link:${toNew.get(t.slice(5))}` : t);
     if (m.decision?.supersedes && toNew.has(m.decision.supersedes)) m.decision.supersedes = toNew.get(m.decision.supersedes);
+  }
+  // 年表に載せる節目（AI か人が選ぶ）。源の id でも統合後の id でも指せる
+  for (const id of resolve.milestone || []) {
+    const m = merged.find((x) => x.id === id) ?? (toNew.has(id) ? merged.find((x) => x.id === toNew.get(id)) : null);
+    if (!m) fail(`resolve.json の milestone の id が見つかりません: ${id}`);
+    m.tags = [...new Set([...(m.tags || []), TIMELINE_TAG])];
   }
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, merged.map((m) => JSON.stringify(m)).join("\n") + "\n");

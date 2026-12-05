@@ -20,36 +20,10 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 LIMIT=60000   # workflow_dispatch の入力は合計 65,535 字まで。鍵やほかの入力の分を残す
 
-$SB keygen --private "$TMP/reply.pem" > "$TMP/reply.pub"
-
-# dispatch して終わるまで待ち、SEALED_RESULT を復号して出す
+# dispatch して終わるまで待ち、SEALED_RESULT を復号して出す（tools/sealbox/dispatch.sh）
 call() {
   local cmd=$1; shift
-  local rid="r$(date +%s%N | tail -c 10)$RANDOM"
-  local args=(-f "ref=$REF" -f "inputs[command]=$cmd" -f "inputs[reply-key]=$(cat "$TMP/reply.pub")" -f "inputs[request-id]=$rid")
-  local kv
-  for kv in "$@"; do
-    if [[ "$kv" == payload=@* ]]; then args+=(-F "inputs[payload]=@${kv#payload=@}")
-    else args+=(-f "inputs[${kv%%=*}]=${kv#*=}"); fi
-  done
-  gh api -X POST "repos/$REPO/actions/workflows/gdrive.yml/dispatches" "${args[@]}" > /dev/null
-  local run="" state="" i
-  for i in $(seq 1 100); do
-    sleep 5
-    read -r run state < <(gh api "repos/$REPO/actions/workflows/gdrive.yml/runs?per_page=20" \
-      --jq ".workflow_runs[] | select(.name | endswith(\" $rid\")) | \"\(.id) \(.status)/\(.conclusion)\"" | head -1) || true
-    [[ "$state" == completed/* ]] && break
-  done
-  [[ -n "$run" ]] || { echo "error: run が見つかりません（$rid）" >&2; return 1; }
-  local job log
-  job=$(gh api "repos/$REPO/actions/runs/$run/jobs" --jq '.jobs[0].id')
-  log=$(gh api "repos/$REPO/actions/jobs/$job/logs")
-  if [[ "$state" != completed/success ]] || ! grep -q 'SEALED_RESULT:' <<< "$log"; then
-    echo "error: gdrive $cmd が失敗しました（run $run: $state）" >&2
-    grep -E '::error::| error: ' <<< "$log" | grep -v REPLY_KEY | tail -3 >&2
-    return 1
-  fi
-  grep -o 'SEALED_RESULT:.*' <<< "$log" | tail -1 | sed 's/^SEALED_RESULT://' | tr -d '\r' | $SB open - --key "$TMP/reply.pem"
+  DISPATCH_REF="$REF" DISPATCH_REPO="$REPO" "$DIR/tools/sealbox/dispatch.sh" gdrive.yml "command=$cmd" "$@"
 }
 
 push() {

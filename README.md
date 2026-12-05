@@ -112,9 +112,10 @@ GitHub Issues を SoT として、今日やるタスクを対話形式で決め�
 ├── prompts/             # 実行層：生成AIに渡す運用プロンプト
 ├── templates/           # 型層：Issue・決定記録などのテンプレート
 ├── tools/               # 道具層：スキルや Actions から共通で呼ぶ自動化コード（gdrive・sealbox・lifelog 等）
+├── archive/             # 記録層：人生アーカイブ（年ごとの総括・年表・レコード。公開しないものは暗号化）
 ├── CLAUDE.md            # AIエージェント向けの運用ルール（通知の方法など）
 ├── .claude/skills/      # Claude Code スキル（invoice：請求書作成、flight/bus/hostel-search：旅程の価格調査 等）
-└── .github/             # GitHub Actions（github-message：Bot によるメッセージ代行／gdrive）
+└── .github/             # GitHub Actions（github-message：Bot によるメッセージ代行／gdrive／archive）
 ```
 
 運用の基本：

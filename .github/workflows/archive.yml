@@ -1,0 +1,93 @@
+# 人生アーカイブ（archive/<YYYY>/sealed/）の暗号化されたファイルを、セッションや本人が読めるようにする。
+# 決まりは governance/life-archive.md、呼び方は tools/lifelog/archive.sh。
+#   open:          sealed/ のうち paths に合うものを復号し、tar.gz にまとめて reply-key で暗号化し直して
+#                  ログの SEALED_RESULT: 行に出す（中身はログに出さない）
+#   copy-to-drive: sealed/review/ を復号し、本人が読むための写しとして Drive の life-ops/archive/<YYYY>/review/ に置く
+# 秘密鍵は secret の SEALBOX_PRIVATE_KEY、無ければ Drive から取る（tools/sealbox/fetch-key.sh）。
+name: archive
+run-name: archive ${{ inputs.command }} ${{ inputs.year }} ${{ inputs.request-id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        type: choice
+        options: [open, copy-to-drive]
+      year:
+        description: 年（archive/<YYYY>）
+        required: true
+      paths:
+        description: open するファイル（sealed/ からの相対パス。空白区切り・glob 可。空なら全部）
+        default: ""
+      reply-key:
+        description: 結果の暗号化に使う公開鍵（base64 DER）
+        required: true
+      request-id:
+        description: 実行を見分けるための任意の文字列（run 名に入る）
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SEALBOX_PRIVATE_KEY: ${{ secrets.SEALBOX_PRIVATE_KEY }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          IN_COMMAND: ${{ inputs.command }}
+          IN_YEAR: ${{ inputs.year }}
+          IN_PATHS: ${{ inputs.paths }}
+          REPLY_KEY: ${{ inputs.reply-key }}
+        run: |
+          set -euo pipefail
+          shopt -s globstar nullglob
+          [[ "$IN_YEAR" =~ ^[0-9]{4}$ ]] || { echo "::error::year は 4 桁の年"; exit 1; }
+          SB="node tools/sealbox/sealbox.mjs"
+          T="$RUNNER_TEMP"
+          tools/sealbox/fetch-key.sh "$T/sealbox.pem"
+          src="archive/$IN_YEAR/sealed"
+          [[ -d "$src" ]] || { echo "::error::$src がありません"; exit 1; }
+
+          # 復号する対象を決める（パスはリポジトリの中だけ）
+          files=()
+          if [[ "$IN_COMMAND" == copy-to-drive ]]; then
+            files=("$src"/review/**/*.sealed)
+          elif [[ -z "$IN_PATHS" ]]; then
+            files=("$src"/**/*.sealed)
+          else
+            for p in $IN_PATHS; do
+              [[ "$p" != *..* && "$p" != /* ]] || { echo "::error::paths に .. や絶対パスは使えません"; exit 1; }
+              files+=("$src"/$p)
+            done
+          fi
+          (( ${#files[@]} )) || { echo "::error::合うファイルがありません"; exit 1; }
+
+          out="$T/open"
+          for f in "${files[@]}"; do
+            [[ "$f" == *.sealed && -f "$f" ]] || continue
+            rel="${f#"$src"/}"
+            mkdir -p "$out/$(dirname "$rel")"
+            $SB open "$f" --key "$T/sealbox.pem" --out "$out/${rel%.sealed}"
+          done
+          echo "復号したファイル: $(find "$out" -type f | wc -l) 件"
+
+          if [[ "$IN_COMMAND" == open ]]; then
+            tar -czf "$T/open.tgz" -C "$out" .
+            echo "SEALED_RESULT:$($SB seal "$T/open.tgz" --pub "$REPLY_KEY")"
+          else
+            G="node tools/gdrive/gdrive.mjs"
+            n=0
+            while IFS= read -r f; do
+              rel="${f#"$out"/}"
+              dir="life-ops/archive/$IN_YEAR/$(dirname "$rel")"
+              $G put "$f" --folder root --path "$dir" --name "$(basename "$rel")" > /dev/null
+              n=$((n + 1))
+            done < <(find "$out" -type f | sort)
+            echo "{\"copied\":$n}" > "$T/reply.json"
+            echo "SEALED_RESULT:$($SB seal "$T/reply.json" --pub "$REPLY_KEY")"
+          fi

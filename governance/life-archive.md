@@ -2,38 +2,53 @@
 
 過去の活動・経験・思考・成果・意思決定を、出典つきで復元して残すための決まり。
 年の振り返り（例：2026年）を最初の利用とし、過去の年・これからの月を同じ形で足していく。
-手順は `.claude/skills/life-import/`、道具は `tools/lifelog/`、レコードの形は `tools/lifelog/schema.json`。
+手順は `.claude/skills/life-import/`、道具は `tools/lifelog/`、レコードの形は `tools/lifelog/schema.json`、
+置き場をこう決めた理由は `decisions/0003-life-archive-in-repo-with-sealed-private.md`。
 
-## 置き場は 2 つに分ける
+## 置き場
 
-このリポジトリは公開なので、**人生の中身は Google Drive に置き、リポジトリには「やり方」だけを置く。**
+**このリポジトリの `archive/<YYYY>/` を正とする。** 公開してよいものは平文で、それ以外は暗号化して同じ年のフォルダに置く。
 
-| 置き場 | 置くもの | 置かないもの |
+| 置き場 | 置くもの | 形 |
 |---|---|---|
-| Drive の `life-ops/archive/`（非公開） | 元データ・レコード（ledger）・年の成果物（年表・月別など） | — |
-| このリポジトリ（公開） | 手順（スキル）・道具・スキーマ・この決まり | 元データ・ledger・成果物の本文 |
-| このリポジトリの `decisions/` `knowledge/` | 成果物のうち、**本人が公開してよいと決めた**決定・知識だけ（`public-check` を通す） | 金額・健康・家族・他人に関わるもの |
-| GitHub Issues | 本人が「続ける」と決めた未完了タスク、本人へのヒアリング | 過去の予定をそのまま写したもの |
+| `archive/<YYYY>/review/` | 年の成果物の**公開版**（`public` のレコードだけで作ったもの） | 平文の Markdown |
+| `archive/<YYYY>/ledger/public.jsonl` | 統合したレコードのうち `public` で、`public-check` に当たらないもの | 平文の JSONL |
+| `archive/<YYYY>/ledger/resolve.json` | 重複・予定と実績の結びつけの判定（id だけ） | 平文 |
+| `archive/<YYYY>/sealed/` | 源ごとの ledger・統合後の全レコード・成果物の**全体版**（`private` `secret` を含む） | `tools/sealbox` で暗号化（`<元の名前>.sealed`） |
+| Drive の `life-ops/archive/raw/<YYYY>/<source>/` | 元データ（書き出したファイル。大きい・他人の情報を含む） | 書き出したまま |
+| Drive の `life-ops/archive/<YYYY>/review/` | 全体版の成果物を本人が読むための**写し**（正はリポジトリ） | `archive.sh copy-to-drive` で作る |
+| `decisions/` `knowledge/` | 成果物のうち本人が「残す」と決めた決定・知識 | 各レイヤーの形 |
+| GitHub Issues | 本人が「続ける」と決めた未完了タスク、本人へのヒアリング | — |
 
-## Drive の構造
+- 暗号化は `tools/sealbox/public.key` で行う（セッションでもできる）。復号できるのは Actions だけで、
+  秘密鍵は secret の `SEALBOX_PRIVATE_KEY`、無ければ Drive の `life-ops/_keys/` から取る（`tools/sealbox/fetch-key.sh`）。
+- セッションが暗号化したファイルを読むときは `tools/lifelog/archive.sh open`（`archive.yml` が復号し、使い捨ての鍵で暗号化し直して返す）。
+- 元データはリポジトリに入れない（大きく、他人の発言や口座の番号をそのまま含むため）。リポジトリには、そこから抜き出したレコードを置く。
+
+## archive/ の構造
 
 ```
-life-ops/archive/
-├── raw/<YYYY>/<source>/          # 元データ。書き出したまま置き、改変しない（MANIFEST.json に出どころ）
-├── ledger/<YYYY>/
-│   ├── <source_key>.jsonl        # 源ごとに抜き出したレコード
-│   ├── <source_key>.coverage.md  # その源で読んだ範囲と空白
-│   ├── resolve.json              # 源をまたいだ重複・予定と実績の結びつけの判定
-│   └── merged.jsonl              # 統合した 1 本（tools/lifelog merge の出力）
-└── reviews/<YYYY>/               # 年の成果物（tools/lifelog render の下書き＋AI と本人で仕上げる）
-    ├── summary.md                # 総括（年の物語・判断軸ごとの評価・2027年への引き継ぎ）
-    ├── timeline.md  goals.md  decisions.md  learnings.md  open-items.md  gaps.md  questions.md
-    └── months/<YYYY-MM>.md
+archive/
+├── README.md                        # 読み方・年の一覧
+└── <YYYY>/
+    ├── README.md                    # その年の源の一覧（何を・いつからいつまで・何件）と空白、成果物への入口
+    ├── review/                      # 公開版（平文）
+    │   ├── summary.md               # 総括（年の物語・目標と実績・判断の変遷・学び・翌年への引き継ぎ）
+    │   ├── timeline.md  goals.md  decisions.md  learnings.md  open-items.md  gaps.md
+    │   └── months/<YYYY-MM>.md
+    ├── ledger/
+    │   ├── public.jsonl             # 公開してよいレコード
+    │   └── resolve.json             # 統合の判定
+    └── sealed/                      # 暗号化。平文の木と同じ並びで、名前の末尾に .sealed
+        ├── SHA256SUMS               # 平文の sha256（変わっていないファイルを暗号化し直さないため）
+        ├── ledger/<source_key>.jsonl.sealed  <source_key>.coverage.md.sealed  <source_key>.questions.md.sealed
+        ├── ledger/merged.jsonl.sealed
+        └── review/…（全体版の成果物）.sealed
 ```
 
 - 年はフォルダで切る。過去の年を足すときも、来年も、同じ形のフォルダを 1 つ増やすだけにする。
-- 月ごとに足すときは、その月の分を源ごとの ledger に追記し、`merged.jsonl` と成果物を作り直す。
-- `raw/` の `MANIFEST.json` には、ファイルごとに `source`（どこから）・`exported_at`・`period`・`sha256`・`how`（どう書き出したか）を書く。
+- 月ごとに足すときは、その月の分を源ごとの ledger に追記し、統合と成果物を作り直して `archive.sh publish` で置き直す。
+- `archive/` に置くのは `archive.sh publish` だけにする（手で平文を置かない）。publish は検査・`public-check`・暗号化をまとめて行う。
 
 ## レコードの決まり
 
@@ -47,13 +62,15 @@ life-ops/archive/
    金額は `secret` にし、summary には書かない（数字は元データで見る）。他人は役割で書く。
 7. **無いことを書く。** 材料の無い月・領域は `gaps.md` に出す。0 件は「何もなかった」ではなく「材料が無い」。
 
-## 公開してよいかの判定
+## 平文で置いてよいかの判定
 
-リポジトリ・Issue・PR に何かを出す前に、必ず次を通す。
+平文（`review/`・`ledger/public.jsonl`）・Issue・PR に出すものは、必ず次を通す。`archive.sh publish` は 1 と 2 を自動で行う。
 
-1. 出すのは `sensitivity: public` のレコードから作ったものだけ。
-2. `node tools/lifelog/lifelog.mjs public-check <出すファイル>` が 0 件。
-3. 他人が特定できる書き方・旅の現在地が分かる書き方になっていない。
+1. `sensitivity: public` のレコードから作ったものだけ。
+2. `node tools/lifelog/lifelog.mjs public-check <ファイル>` が 0 件（金額・連絡先・番号らしき数字・private/secret）。
+3. 他人が特定できる書き方・いまいる場所が分かる書き方（滞在先の名前・当日の居場所）になっていない。
+
+迷ったら `sealed/` に入れる。暗号化したものは後から平文にできるが、公開したものは取り消せない。
 
 ## 既存の運用とのつながり
 

@@ -17,6 +17,8 @@ Commands:
   coverage <ledger.jsonl> [--year 2026]      月 × 領域の件数と空白を Markdown で出す
   render   <ledger.jsonl> --year 2026 --out <dir> [--max-sensitivity private]
                                              年表・月別・目標・意思決定・学び・未完了・空白・質問の下書きを書き出す
+  filter   <ledger.jsonl...> --max-sensitivity public [--out <file>]
+                                             重さが上限以下のレコードだけを出す（公開用の ledger を作る）
   public-check <file...>                     公開してはいけないもの（金額・連絡先・口座らしき数字・private/secret）を探す
 
 resolve.json: {"merge": [["id1","id2",...], ...],      同じ事実を束ねる
@@ -469,11 +471,34 @@ async function cmdRender(opts) {
   console.log(JSON.stringify({ records: all.length, rendered: recs.length, in_year: inYear.length, undated: undated.length, goals: goals.length, decisions: decs.length, open: open.length, questions: qs.length }));
 }
 
+// ---------- filter ----------
+
+async function cmdFilter(opts) {
+  const max = opts["max-sensitivity"] ?? fail("--max-sensitivity を指定してください（public / private）");
+  if (!SENSITIVITY.includes(max)) fail(`--max-sensitivity が不正: ${max}`);
+  let recs = (await readAll(opts._)).filter((r) => !r.__parseError).filter(SENS_OK(max)).map(strip);
+  if (max === "public") {
+    // public でも、本文に金額・連絡先・番号らしきものがあれば出さない（public-check と同じ基準）
+    const before = recs.length;
+    recs = recs.filter((r) => !RISKS.some(([, test]) => test(publicView(JSON.stringify(r)))));
+    if (before > recs.length) console.error(`public-check に当たる ${before - recs.length} 件を除きました`);
+  }
+  const text = recs.map((r) => JSON.stringify(r)).join("\n") + (recs.length ? "\n" : "");
+  if (opts.out) {
+    await mkdir(dirname(opts.out), { recursive: true });
+    await writeFile(opts.out, text);
+    console.error(`${recs.length} 件を ${opts.out} に書きました`);
+  } else process.stdout.write(text);
+}
+
 // ---------- public-check ----------
 
 function moneyLike(s) {
   return /([¥￥$€£]\s?\d)|(\d[\d,.]*\s?(円|万円|千円|ドル|ユーロ|EUR|USD|JPY|GEL|ラリ|レフ|BGN|lev))/i.test(s);
 }
+
+// GitHub の URL やコミット ID の数字は口座番号ではない
+const publicView = (l) => l.replace(/https?:\/\/\S+/g, "").replace(/\b[0-9a-f]{7,40}\b/g, "");
 
 const RISKS = [
   ["金額", (s) => moneyLike(s)],
@@ -489,8 +514,7 @@ async function cmdPublicCheck(opts) {
   for (const f of opts._) {
     const lines = (await readFile(f, "utf8")).split("\n");
     lines.forEach((l, i) => {
-      // GitHub の URL やコミット ID の数字は口座番号ではない
-      const s = l.replace(/https?:\/\/\S+/g, "").replace(/\b[0-9a-f]{7,40}\b/g, "");
+      const s = publicView(l);
       for (const [name, test] of RISKS) {
         if (test(s)) { console.log(`${f}:${i + 1} ${name}: ${l.trim().slice(0, 120)}`); hits++; }
       }
@@ -502,7 +526,7 @@ async function cmdPublicCheck(opts) {
 
 // ---------- main ----------
 
-const commands = { validate: cmdValidate, dupes: cmdDupes, merge: cmdMerge, coverage: cmdCoverage, render: cmdRender, "public-check": cmdPublicCheck };
+const commands = { validate: cmdValidate, dupes: cmdDupes, merge: cmdMerge, coverage: cmdCoverage, render: cmdRender, filter: cmdFilter, "public-check": cmdPublicCheck };
 const { command, opts } = parseArgs(process.argv.slice(2));
 if (!command || command === "help" || !commands[command]) {
   console.log(HELP);

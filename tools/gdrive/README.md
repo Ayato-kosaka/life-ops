@@ -26,12 +26,13 @@ node tools/gdrive/gdrive.mjs trash --id <id>
 ## セッションから使う（remote.sh）
 
 Claude Code（クラウド）のセッションには認証情報が無いので、`gdrive.yml` を dispatch して結果を復号する `remote.sh` を使う。
-中で `CLAUDE.md`「セッションから Google Drive を使う」の手順（返信用の鍵・暗号化・run を待つ・復号）を全部やる。
+中で `CLAUDE.md`「セッションから Google Drive を使う」の手順（返信用の鍵・暗号化・run を待つ・復号）を全部やる
+（dispatch から復号までは `tools/sealbox/dispatch.sh` に任せている）。
 
 ```bash
 tools/gdrive/remote.sh ls folder=root
 tools/gdrive/remote.sh get id=<ID> export=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet > a.xlsx
-tools/gdrive/remote.sh push ./merged.jsonl folder=<ID> path=archive/ledger/2026   # 大きければ分けて送ってつなぐ
+tools/gdrive/remote.sh push ./export.zip folder=<ID> path=archive/raw/2026/<source>   # 大きければ分けて送ってつなぐ
 ```
 
 ワークフローの入力は合計 6 万字ほどまでなので、`push` は暗号化後の大きさが収まらないときに `名前.part-NNN` に分けて put し、

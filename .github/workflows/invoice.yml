@@ -41,6 +41,7 @@ jobs:
           npx playwright install --with-deps chromium > /dev/null
       - name: render and upload
         env:
+          SEALBOX_PRIVATE_KEY: ${{ secrets.SEALBOX_PRIVATE_KEY }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}

@@ -64,6 +64,7 @@ Claude Code（クラウド）のセッションには Google の認証情報を�
    `node tools/sealbox/sealbox.mjs open - --key <work>/reply.pem` で復号する
 
 起点フォルダは ID で指定する（My Drive 直下は `root`）。ファイル名・パスは入力として公開されるので、機密を含めない。
+1〜5 は `tools/gdrive/remote.sh` がまとめて行う（大きいファイルの分割送信 `push` も。使い方は `tools/gdrive/README.md`）。
 
 ## スキル
 

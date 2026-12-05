@@ -13,6 +13,7 @@ node tools/gdrive/gdrive.mjs get   --folder <id> --path a/b/file.json --out loca
 node tools/gdrive/gdrive.mjs put   local.pdf --folder <id> [--path a/b] [--name 名前.pdf]
 node tools/gdrive/gdrive.mjs put   local.pdf --id <id> [--name 新しい名前.pdf]
 node tools/gdrive/gdrive.mjs find  --name 名前.pdf [--mine] [--parent <id>]   # フォルダを問わず探す（--contains で部分一致）
+node tools/gdrive/gdrive.mjs join  --folder <id> [--path a/b] --name 名前   # 名前.part-NNN をつないで 1 つにする
 node tools/gdrive/gdrive.mjs mkdir --folder <id> --path a/b
 node tools/gdrive/gdrive.mjs trash --id <id>
 ```
@@ -21,6 +22,20 @@ node tools/gdrive/gdrive.mjs trash --id <id>
 - `put` は同じフォルダに同名ファイルがあれば中身を更新する（ファイルIDとURLを維持し、Drive の版履歴に残る）。
   `--path` の途中のフォルダは無ければ作る。
 - Google ドキュメント類の `get` は `--export <MIME>` で形式を指定する（既定は text/plain）。
+
+## セッションから使う（remote.sh）
+
+Claude Code（クラウド）のセッションには認証情報が無いので、`gdrive.yml` を dispatch して結果を復号する `remote.sh` を使う。
+中で `CLAUDE.md`「セッションから Google Drive を使う」の手順（返信用の鍵・暗号化・run を待つ・復号）を全部やる。
+
+```bash
+tools/gdrive/remote.sh ls folder=root
+tools/gdrive/remote.sh get id=<ID> export=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet > a.xlsx
+tools/gdrive/remote.sh push ./merged.jsonl folder=<ID> path=archive/ledger/2026   # 大きければ分けて送ってつなぐ
+```
+
+ワークフローの入力は合計 6 万字ほどまでなので、`push` は暗号化後の大きさが収まらないときに `名前.part-NNN` に分けて put し、
+最後に `join` で 1 つにする（300KB で 3 つ・1 分少々）。入力のファイル名・パスは公開ログに出るので機密を含めない。
 
 ## 認証
 

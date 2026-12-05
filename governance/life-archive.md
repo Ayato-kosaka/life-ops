@@ -34,8 +34,9 @@ archive/
     ├── README.md                    # その年の源の一覧（何を・いつからいつまで・何件）と空白、成果物への入口
     ├── review/                      # 公開版（平文）
     │   ├── summary.md               # 総括（年の物語・目標と実績・判断の変遷・学び・翌年への引き継ぎ）
-    │   ├── timeline.md  goals.md  decisions.md  learnings.md  open-items.md  gaps.md
-    │   └── months/<YYYY-MM>.md
+    │   ├── timeline.md  goals.md  decisions.md  learnings.md  open-items.md  handover-<翌年>.md  gaps.md
+    │   ├── months/<YYYY-MM>.md      # その月の物語 ＋ その月の全レコード
+    │   └── records/                 # 道具が書いた全件の一覧（目標・決定・学び・未完了）
     ├── ledger/
     │   ├── public.jsonl             # 公開してよいレコード
     │   └── resolve.json             # 統合の判定
@@ -43,7 +44,7 @@ archive/
         ├── SHA256SUMS               # 平文の sha256（変わっていないファイルを暗号化し直さないため）
         ├── ledger/<source_key>.jsonl.sealed  <source_key>.coverage.md.sealed  <source_key>.questions.md.sealed
         ├── ledger/merged.jsonl.sealed
-        └── review/…（全体版の成果物）.sealed
+        └── review/…（全体版の成果物。公開版に無い places・contradictions・questions・knowledge-candidates も）.sealed
 ```
 
 - 年はフォルダで切る。過去の年を足すときも、来年も、同じ形のフォルダを 1 つ増やすだけにする。
@@ -69,6 +70,8 @@ archive/
 1. `sensitivity: public` のレコードから作ったものだけ。
 2. `node tools/lifelog/lifelog.mjs public-check <ファイル>` が 0 件（金額・連絡先・番号らしき数字・private/secret）。
 3. 他人が特定できる書き方・いまいる場所が分かる書き方（滞在先の名前・当日の居場所）になっていない。
+   旅・移動（`area: travel`）の出来事と予定のうち、置く日の前後 14 日にかかるものは `public.jsonl` にも公開版にも出さない
+   （`archive.sh publish` が `lifelog.mjs filter --hold-travel` で外す。次に置き直したときに出る）。成果・数値・知識・学びは外さない。
 
 迷ったら `sealed/` に入れる。暗号化したものは後から平文にできるが、公開したものは取り消せない。
 

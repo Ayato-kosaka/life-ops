@@ -17,7 +17,9 @@ Commands:
   coverage <ledger.jsonl> [--year 2026]      月 × 領域の件数と空白を Markdown で出す
   render   <ledger.jsonl> --year 2026 --out <dir> [--max-sensitivity private]
                                              年表・月別・目標・意思決定・学び・未完了・空白・質問の下書きを書き出す
-  filter   <ledger.jsonl...> --max-sensitivity public [--out <file>]
+  filter   <ledger.jsonl...> --max-sensitivity public [--hold-travel YYYY-MM-DD..YYYY-MM-DD] [--out <file>]
+           --hold-travel: 旅・移動（area=travel）の出来事・予定のうち、その期間にかかるものを出さない
+                          （いまの居場所と直近の行き先を公開しないため。成果・数値・知識・学びは出す）
                                              重さが上限以下のレコードだけを出す（公開用の ledger を作る）
   public-check <file...>                     公開してはいけないもの（金額・連絡先・口座らしき数字・private/secret）を探す
 
@@ -497,6 +499,18 @@ async function cmdFilter(opts) {
     recs = recs.filter((r) => !RISKS.some(([, test]) => test(publicView(JSON.stringify(r)))));
     if (before > recs.length) console.error(`public-check に当たる ${before - recs.length} 件を除きました`);
   }
+  const hold = opts["hold-travel"];
+  if (hold) {
+    const [from, to] = dateRange(hold) ?? fail(`--hold-travel は YYYY-MM-DD..YYYY-MM-DD: ${hold}`);
+    const KEEP = new Set(["achievement", "metric", "knowledge", "lesson", "value_shift"]);
+    const before = recs.length;
+    recs = recs.filter((r) => {
+      if (r.area !== "travel" || KEEP.has(r.kind)) return true;
+      const d = dateRange(r.date);
+      return !(d && d[0] <= to && d[1] >= from);
+    });
+    if (before > recs.length) console.error(`${hold} にかかる旅・移動 ${before - recs.length} 件を保留しました（次に置き直すとき出る）`);
+  }
   const text = recs.map((r) => JSON.stringify(r)).join("\n") + (recs.length ? "\n" : "");
   if (opts.out) {
     await mkdir(dirname(opts.out), { recursive: true });
@@ -517,7 +531,8 @@ const publicView = (l) => l.replace(/https?:\/\/\S+/g, "").replace(/\b[0-9a-f]{7
 const RISKS = [
   ["金額", (s) => moneyLike(s)],
   ["メールアドレス", (s) => /[\w.+-]+@[\w-]+\.[\w.]+/.test(s)],
-  ["電話番号らしき数字", (s) => /(\+\d{1,3}[\s-]?)?\b0\d{1,4}[\s-]\d{1,4}[\s-]\d{3,4}\b/.test(s)],
+  // 区切りがそろったものだけ（「06-15 2026年」のような日付と年の並びを電話番号と見ない）
+  ["電話番号らしき数字", (s) => /\b0\d{1,4}([\s-])\d{1,4}\1\d{3,4}\b/.test(s) || /\+\d{1,3}[\s-]?\d{1,4}([\s-])\d{2,4}\1\d{3,4}\b/.test(s)],
   ["口座・カード番号らしき数字", (s) => /\b\d{7,}\b|\b\d{4}[\s-]\d{4}[\s-]\d{4}[\s-]\d{4}\b/.test(s)],
   ["private/secret のレコード", (s) => /"sensitivity"\s*:\s*"(private|secret)"/.test(s)],
 ];

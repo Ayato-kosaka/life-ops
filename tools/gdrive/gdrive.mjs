@@ -40,6 +40,8 @@ Commands:
   put     <local> (--id <id> | --folder <id> [--path a/b]) [--name <name>] [--mime <mime>]
                                           アップロード。同名ファイルがあれば中身を更新（IDとURLを維持）
                                           --id 指定時はそのファイルを更新（--name でリネームも可）
+  find    (--name <完全一致> | --contains <部分一致>) [--parent <id>] [--mime <mime>] [--mine]
+          [--modified-after <RFC3339>]    フォルダを問わず探す（--mine は自分が持ち主のものだけ）
   mkdir   --folder <id> --path a/b        フォルダを作成（既存なら再利用、mkdir -p 相当）
   trash   --id <id>                       ゴミ箱へ移動
   auth    [--code <code or redirected URL>]
@@ -256,6 +258,32 @@ const commands = {
       body,
     });
     return { action: "created", ...(await res.json()) };
+  },
+
+  async find(opts) {
+    const clauses = ["trashed = false"];
+    if (opts.name && opts.name !== true) clauses.push(`name = '${escapeQ(opts.name)}'`);
+    else if (opts.contains && opts.contains !== true) clauses.push(`name contains '${escapeQ(opts.contains)}'`);
+    else fail("--name か --contains が必要です");
+    if (opts.parent) clauses.push(`'${escapeQ(need(opts, "parent"))}' in parents`);
+    if (opts.mime) clauses.push(`mimeType = '${escapeQ(need(opts, "mime"))}'`);
+    if (opts.mine) clauses.push("'me' in owners");
+    if (opts["modified-after"]) clauses.push(`modifiedTime > '${escapeQ(need(opts, "modified-after"))}'`);
+    const files = [];
+    let pageToken;
+    do {
+      const params = {
+        q: clauses.join(" and "),
+        fields: `nextPageToken,files(${FILE_FIELDS})`,
+        pageSize: "1000",
+        includeItemsFromAllDrives: "true",
+      };
+      if (pageToken) params.pageToken = pageToken;
+      const body = await (await api(`${API}/files?${qs(params)}`)).json();
+      files.push(...body.files);
+      pageToken = body.nextPageToken;
+    } while (pageToken);
+    return files;
   },
 
   async mkdir(opts) {

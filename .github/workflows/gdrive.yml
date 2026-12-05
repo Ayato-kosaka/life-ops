@@ -10,7 +10,7 @@ on:
     inputs:
       command:
         type: choice
-        options: [ls, stat, get, put, mkdir, trash]
+        options: [ls, find, stat, get, put, mkdir, trash]
       folder:
         description: 起点フォルダID（My Drive 直下は root）
         default: ""
@@ -54,7 +54,7 @@ jobs:
           G="node tools/gdrive/gdrive.mjs"
           SB="node tools/sealbox/sealbox.mjs"
           key="$RUNNER_TEMP/sealbox.pem"
-          $G get --folder root --path life-ops/_keys/sealbox-private.pem --out "$key" > /dev/null
+          tools/sealbox/fetch-key.sh "$key"
 
           args=("$IN_COMMAND")
           if [[ -n "$PAYLOAD" ]]; then

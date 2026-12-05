@@ -23,7 +23,8 @@ Commands:
 
 resolve.json: {"merge": [["id1","id2",...], ...],      同じ事実を束ねる
                "link": [["予定や目標のid","実績のid"], ...],   別の事実として残し、互いに link: タグで結ぶ
-               "keep_apart": [["id1","id2"], ...]}     自動で束ねない`;
+               "keep_apart": [["id1","id2"], ...],     自動で束ねない
+               "milestone": ["id", ...]}              年表に載せる節目（統合後のレコードに @timeline タグ）`;
 
 // ---------- 共通 ----------
 
@@ -31,6 +32,8 @@ const KINDS = ["event", "activity", "achievement", "metric", "decision", "knowle
   "value_shift", "health", "todo", "goal", "plan", "idea", "memory"];
 const AREAS = ["work", "product", "streaming", "travel", "life", "health", "finance", "legal", "learning",
   "relationships", "hobby", "tools"];
+// 予約したタグ: link:<id>（つながり）と @timeline（年表に載せる節目。resolve.json の milestone で付く）
+const TIMELINE_TAG = "@timeline";
 const EPISTEMIC = ["fact", "self_statement", "ai_inference"];
 const SENSITIVITY = ["public", "private", "secret"];
 const STATUS = ["planned", "in_progress", "done", "abandoned", "unknown", null];
@@ -293,6 +296,11 @@ async function cmdMerge(opts) {
     const idx = ids.map((id) => index.get(id) ?? fail(`resolve.json の id が見つかりません: ${id}`));
     for (let k = 1; k < idx.length; k++) uf.union(idx[0], idx[k]);
   }
+  // 年表に載せる節目（AI か人が選ぶ）。統合後のレコードに milestone タグを付ける
+  for (const id of resolve.milestone || []) {
+    const r = recs[index.get(id) ?? fail(`resolve.json の id が見つかりません: ${id}`)];
+    r.tags = [...new Set([...(r.tags || []), TIMELINE_TAG])];
+  }
   for (const [a, b] of resolve.link || []) {
     const ra = recs[index.get(a) ?? fail(`resolve.json の id が見つかりません: ${a}`)];
     const rb = recs[index.get(b) ?? fail(`resolve.json の id が見つかりません: ${b}`)];
@@ -316,7 +324,8 @@ async function cmdMerge(opts) {
   }
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, merged.map((m) => JSON.stringify(m)).join("\n") + "\n");
-  console.log(JSON.stringify({ input: recs.length, output: merged.length, auto_pairs: nAuto, resolved_groups: (resolve.merge || []).length, links: (resolve.link || []).length }));
+  console.log(JSON.stringify({ input: recs.length, output: merged.length, auto_pairs: nAuto, resolved_groups: (resolve.merge || []).length,
+    links: (resolve.link || []).length, milestones: merged.filter((m) => (m.tags || []).includes(TIMELINE_TAG)).length }));
 }
 
 // ---------- coverage ----------
@@ -392,11 +401,15 @@ async function cmdRender(opts) {
   await mkdir(join(outDir, "months"), { recursive: true });
   const write = (name, lines) => writeFile(join(outDir, name), lines.join("\n") + "\n");
 
-  // 年表: 節目になる種類だけ
+  // 年表: resolve.json の milestone で選んだ節目。選んでいなければ節目になる種類を全部
   const MILESTONE = new Set(["event", "achievement", "decision", "failure", "memory", "value_shift"]);
-  const tl = header("年表", year, "節目になる種類（出来事・成果・決定・失敗・思い出・価値観）だけを並べる。");
+  const picked = inYear.some((r) => (r.tags || []).includes(TIMELINE_TAG));
+  const isMilestone = picked ? (r) => (r.tags || []).includes(TIMELINE_TAG) : (r) => MILESTONE.has(r.kind);
+  const tl = header("年表", year, picked
+    ? "節目として選んだものだけを並べる。すべての記録は months/ にある。"
+    : "節目になる種類（出来事・成果・決定・失敗・思い出・価値観）だけを並べる。");
   for (const m of monthsOf(year)) {
-    const rows = inYear.filter((r) => MILESTONE.has(r.kind) && dateRange(r.date)[0].startsWith(m)).sort(byDate);
+    const rows = inYear.filter((r) => isMilestone(r) && dateRange(r.date)[0].startsWith(m)).sort(byDate);
     tl.push(`## ${m}`, "", ...(rows.length ? rows.map((r) => line(r)) : ["- （材料なし）"]), "");
   }
   await write("timeline.md", tl);

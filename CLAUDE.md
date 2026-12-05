@@ -7,6 +7,9 @@
 コミット・Issue・PR・コメントに、個人情報（自分・他人）、金額、口座情報、認証情報、非公開ファイルのURLを書かない。
 これらが必要な業務データは Google Drive に置き、`tools/gdrive/` で読み書きする。
 
+例外は人生アーカイブ（`archive/`）で、本人の決定（2026-12-05、`decisions/0003`）により、本人の過去の記録をこのリポジトリに置く。
+置くのは `tools/lifelog/archive.sh publish` だけで、`private`・`secret` は暗号化され、平文は `public-check` を通る（`governance/life-archive.md`）。
+
 ## ブランチ・PR・マージ
 
 このリポジトリでは、AI はユーザーに確認せずに PR を作成し、main へマージしてよい（作業ブランチ → PR → マージ）。
@@ -64,6 +67,9 @@ Claude Code（クラウド）のセッションには Google の認証情報を�
    `node tools/sealbox/sealbox.mjs open - --key <work>/reply.pem` で復号する
 
 起点フォルダは ID で指定する（My Drive 直下は `root`）。ファイル名・パスは入力として公開されるので、機密を含めない。
+1〜5 は `tools/gdrive/remote.sh` がまとめて行う（大きいファイルの分割送信 `push` も。使い方は `tools/gdrive/README.md`）。
+ほかのワークフロー（`archive.yml` など）も `tools/sealbox/dispatch.sh <workflow.yml> key=value...` で同じように呼べる。
+秘密鍵は secret の `SEALBOX_PRIVATE_KEY` があればそれを、無ければ Drive の鍵を使う（`tools/sealbox/fetch-key.sh`）。
 
 ## スキル
 

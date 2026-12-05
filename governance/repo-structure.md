@@ -19,7 +19,8 @@ life-ops を「人生のオペレーティングシステム」として長期�
 life-ops/
 ├── README.md            # 入口。全体像と各レイヤーへの案内のみ（詳細は各レイヤーへ）
 ├── governance/          # 憲法層：運用ルール・構造定義・ラベル設計
-│   └── repo-structure.md
+│   ├── repo-structure.md
+│   └── life-archive.md  # 人生アーカイブ（過去の復元・年の振り返り）の置き場と決まり
 ├── decisions/           # 決定層：確定した意思決定の記録（ADR形式、連番、不変）
 │   └── NNNN-<slug>.md
 ├── knowledge/           # 事実層：確定済みで現在有効な参照情報（更新型）
@@ -29,7 +30,9 @@ life-ops/
 ├── prompts/             # 実行層：生成AIに渡す運用プロンプト（朝会・夕会・週報 等）
 ├── templates/           # 型層：Issue・決定記録などのテンプレート
 ├── tools/               # 道具層：スキルや Actions から共通で呼ぶ自動化コード
-│   └── <tool>/          # 1ツール1ディレクトリ（README.md 必須）
+│   └── <tool>/          # 1ツール1ディレクトリ（README.md 必須。例 gdrive/ sealbox/ lifelog/）
+├── archive/             # 記録層：人生アーカイブ（年ごと。公開版は平文、それ以外は暗号化）
+│   └── <YYYY>/          # review/ ledger/ sealed/（決まりは governance/life-archive.md）
 ├── CLAUDE.md            # AIエージェント向けの運用ルール（通知・公開リポジトリの注意）
 ├── .claude/skills/      # Claude Code スキル（1スキル1ディレクトリ、SKILL.md が入口）
 └── .github/             # GitHub Actions（workflows/ と再利用部品の actions/）
@@ -47,6 +50,7 @@ life-ops/
 | `prompts/` | AI運用プロンプト | — | 随時改善 |
 | `templates/` | 各種テンプレート | — | 随時改善 |
 | `tools/` | 複数のスキル・ワークフローから使う汎用コード（例：`gdrive/`） | 特定のスキル専用のコード（→ そのスキルのディレクトリ） | 随時改善 |
+| `archive/` | 過去の出来事を出典つきで復元したレコードと、年の成果物（`tools/lifelog/archive.sh publish` が置く） | 元データ（→ Drive）、`public-check` を通らない平文 | 年ごとに追記・作り直し（履歴は git が持つ） |
 | `.claude/skills/` | スキルの手順（SKILL.md）と、そのスキル専用のテンプレート・スクリプト | 業務データ・個人情報（→ Google Drive） | 随時改善 |
 | `.github/` | ワークフロー、再利用できる composite action | — | 随時改善 |
 
@@ -84,6 +88,8 @@ life-ops/
   - Google Drive の読み書き：`tools/gdrive/`（CLI）＋ `.github/actions/gdrive/`（Actions 用ラッパー）
   - 本人への通知・GitHub 上のメッセージ代行：`.github/workflows/github-message.yml`（使い方は `CLAUDE.md`）
   - セッション（認証情報なし）から Drive を使う：`.github/workflows/gdrive.yml` ＋ 入出力の暗号化 `tools/sealbox/`
+  - 人生アーカイブの ledger（検査・統合・空白・下書き・公開前チェック・置く／読む）：`tools/lifelog/`（決まりは `governance/life-archive.md`）
+  - 結果を暗号化して返すワークフローをセッションから呼ぶ：`tools/sealbox/dispatch.sh`（`gdrive.yml`・`archive.yml` に共通）
 - 業務データ（請求書など）や個人情報は Google Drive に置き、リポジトリにはコードと手順だけを置く。
 - 公開リポジトリのため、Actions のログ・Step Summary にも業務データを出さない。
 
@@ -94,3 +100,4 @@ life-ops/
 - 認証情報・トークン・口座番号などのシークレット（リポジトリの公開設定に関わらず不可）
 - ユーザーが行う作業の手順（初回設定・外部サービスでの手動操作など → その作業の Issue に書く）
 - 他人の個人情報、および業務データ（請求書・請求先・金額など → Google Drive）
+- 人生アーカイブの元データ（→ Drive の `life-ops/archive/raw/`）と、暗号化していない `private`・`secret` のレコード（→ `archive/<YYYY>/sealed/`。`governance/life-archive.md`）

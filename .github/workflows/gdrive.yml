@@ -12,7 +12,7 @@ on:
     inputs:
       command:
         type: choice
-        options: [ls, find, stat, get, put, mkdir, trash]
+        options: [ls, find, stat, get, put, join, mkdir, trash]
       folder:
         description: 起点フォルダID（My Drive 直下は root）
         default: ""
@@ -44,6 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env:
+          SEALBOX_PRIVATE_KEY: ${{ secrets.SEALBOX_PRIVATE_KEY }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}

@@ -1,0 +1,55 @@
+# 2026 年の人生アーカイブ
+
+2026 年の活動・経験・思考・成果・意思決定を、出典つきで復元したもの。
+- 決まり: `governance/life-archive.md`
+- 作り方: `.claude/skills/life-import/`
+- 経緯と本人へのヒアリング: life-ops#139
+
+対象は **2026-01-01〜12-05**。12 月の残りは年明けに同じ形で足す。
+
+## どこから読むか
+
+| 読みたいもの | 公開版（平文） | 全体版（暗号化） |
+|---|---|---|
+| 総括（年の物語・目標と実績・判断の変遷・学び・2027 年への引き継ぎ） | `review/summary.md` | `sealed/review/summary.md.sealed` |
+| 年表（節目） | `review/timeline.md` | `sealed/review/timeline.md.sealed` |
+| 月別（物語と全レコード） | `review/months/` | `sealed/review/months/` |
+| 目標と実績・全方位の評価 | `review/goals.md` | `sealed/review/goals.md.sealed` |
+| 意思決定の変遷 | `review/decisions.md` | `sealed/review/decisions.md.sealed` |
+| 知識と学び・続け方 | `review/learnings.md` | `sealed/review/learnings.md.sealed`（健康・回復を含む） |
+| 未完了の整理 | `review/open-items.md` | `sealed/review/open-items.md.sealed` |
+| 2027 年への引き継ぎ | `review/handover-2027.md` | `sealed/review/handover-2027.md.sealed` |
+| 材料の濃さ（空白） | `review/gaps.md` | — |
+| 居場所・源どうしの食い違い・本人に聞くこと・知識の候補 | — | `sealed/review/places.md` `contradictions.md` `questions.md` `knowledge-candidates.md`（各 `.sealed`） |
+| レコード | `ledger/public.jsonl` | `sealed/ledger/merged.jsonl.sealed`・源ごとの ledger |
+
+- 全体版はリポジトリでは暗号化してある。本人が読むための写しは Drive の `life-ops/archive/2026/review/` にある。セッションからは `tools/lifelog/archive.sh open 2026 <出力先>` で読む。
+- 公開版には健康・家族・恋愛・内面・お金・仕事の相手のことを書いていない。いまの居場所に近い旅・移動のレコードは、時期が過ぎて置き直すまで出していない。
+
+## 源
+
+| 源（source_key） | 何を読んだか | 2026 年の範囲 | レコード |
+|---|---|---|---:|
+| `lifeops-issues` | life-ops の Issue（年間・月・週・日の目標、カウンセリング、旅の台帳） | 6/15〜12/2（1〜5 月は後からの振り返りだけ） | 454 |
+| `drive-sheets` | Drive の「人生管理」表（日報・週報・月報・年報・やりたいこと）、旅の表、チケット | 月報 1〜5 月、日報 3/10〜4/4、滞在は 10/26 まで | 271 |
+| `streams-h1` `streams-h2` | 配信の議事録（live-streaming） | 1/1〜12/4、391 本 | 367＋349 |
+| `island-ops` | live-streaming の運営記録（本人の判断・指摘・島のデータ） | 主に 9 月から | 183 |
+| `nanitabeyo` | なに食べよの Issue・PR・決着済みの判断 | 1/1〜12/5（10 月半ばから薄い） | 219 |
+| `work-technorocky` | 受託の仕事（リポジトリ・協力者の画面・Slack・仕事のカレンダー） | 7/24 から | 508 |
+| `gmail` | 個人の Gmail（予約・移動・カード利用・振込のお知らせ） | 通年 | 97 |
+| `docomo-bank` | 銀行の入出金明細（本人が添付した CSV） | 1〜11 月 | 17 |
+| `hearing` | 本人へのヒアリングの答え（life-ops#139） | 2026-12-05 | 9 |
+
+源をまたいで統合したあとは 2,390 件で、うち公開してよいものが約 1,450 件。統合の判定は `ledger/resolve.json` にある。
+- 同じ事実の束ね: 69
+- 予定と実績のつながり: 91
+- 年表の節目: 120
+
+## まだ入っていないもの
+
+- ソニー銀行・Wise の明細（取り込み中）
+- Instagram の DM（書き出しを依頼中）
+- WhatsApp（本人の書き出し待ち）
+- 紙のノート・スマホのメモ・写真
+
+材料の無い月・領域は `review/gaps.md` にある。

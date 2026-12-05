@@ -33,6 +33,7 @@ tools/lifelog/archive.sh copy-to-drive <YYYY>          # 全体版の成果物�
   }
   ```
 
+  `milestone`（id の配列）を足すと、統合後のレコードに `@timeline` タグが付き、`timeline.md` はそれだけを並べる（無ければ節目になる種類を全部）。
   `merge` は同じ事実を 1 件に束ねる（出典は全部残し、食い違う記述は `variants` に残す）。
   `link` は予定・目標と実績を別のレコードのまま `link:` タグで結ぶ。`keep_apart` は自動で束ねないようにする。
 - `merge` は、種類が同じで日付が重なり、似ている度合いが `--auto`（既定 0.8）以上のものだけを自動で束ねる。

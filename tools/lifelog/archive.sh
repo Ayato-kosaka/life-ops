@@ -5,8 +5,11 @@
 #       <work-dir> の作業結果を archive/<YYYY>/ に置く。
 #         <work-dir>/ledger/*        源ごとの ledger・coverage・questions、merged.jsonl、resolve.json
 #         <work-dir>/review/**       全体版の成果物（private を含む）       → sealed/review/ に暗号化して置く
+#         <work-dir>/README.md       その年の源の一覧と入口                    → archive/<YYYY>/README.md
 #         <work-dir>/review-public/** 公開版の成果物（public のレコードだけ）→ review/ に平文で置く（public-check 必須）
 #       ledger は全部 sealed/ledger/ に暗号化し、merged.jsonl から public だけを ledger/public.jsonl に平文で置く。
+#       旅・移動の出来事・予定のうち今日の前後 14 日（HOLD_TRAVEL=YYYY-MM-DD..YYYY-MM-DD で変えられる）にかかるものは平文に出さない。
+#       review-public/ も同じ日付で filter したレコードから作ること。
 #       中身が変わっていない暗号文は作り直さない（sealed/SHA256SUMS で比べる）。
 #   tools/lifelog/archive.sh open <YYYY> <out-dir> [paths...]
 #       sealed/ のうち paths（sealed/ からの相対。glob 可。省略で全部）を Actions で復号して <out-dir> に展開する。
@@ -18,7 +21,7 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 SB="node $DIR/tools/sealbox/sealbox.mjs"
 LL="node $DIR/tools/lifelog/lifelog.mjs"
-usage() { sed -n '2,16p' "$0"; exit 2; }
+usage() { sed -n '2,18p' "$0"; exit 2; }
 
 # <src> を <dst>.sealed に暗号化する。平文の sha256 が SHA256SUMS と同じなら作り直さない
 seal_one() {
@@ -76,14 +79,16 @@ publish() {
 
   # 4. 平文で置く（public の ledger・判定・公開版の成果物）
   mkdir -p "$root/ledger"
-  $LL filter "$work/ledger/merged.jsonl" --max-sensitivity public --out "$root/ledger/public.jsonl"
+  local hold=${HOLD_TRAVEL:-$(date -u -d '14 days ago' +%F)..$(date -u -d '14 days' +%F)}
+  $LL filter "$work/ledger/merged.jsonl" --max-sensitivity public --hold-travel "$hold" --out "$root/ledger/public.jsonl"
   [[ -f "$work/ledger/resolve.json" ]] && cp "$work/ledger/resolve.json" "$root/ledger/resolve.json"
   if [[ -d "$work/review-public" ]]; then
     rm -rf "$root/review"
     mkdir -p "$root/review"
     cp -R "$work/review-public/." "$root/review/"
   fi
-  $LL public-check "$root/ledger/public.jsonl" $(find "$root/review" -type f -name '*.md' 2>/dev/null | sort) | tail -1
+  [[ -f "$work/README.md" ]] && cp "$work/README.md" "$root/README.md"
+  $LL public-check "$root/ledger/public.jsonl" $(find "$root" -path "$sealed" -prune -o -type f -name '*.md' -print | sort) | tail -1
   echo "archive/$year: 暗号化 $(wc -l < "$sealed/SHA256SUMS") 件・平文 $(find "$root" -path "$sealed" -prune -o -type f -print | wc -l) 件"
 }
 

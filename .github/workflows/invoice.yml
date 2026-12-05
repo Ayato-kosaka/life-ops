@@ -52,7 +52,7 @@ jobs:
           G="node tools/gdrive/gdrive.mjs"
           SB="node tools/sealbox/sealbox.mjs"
           T="$RUNNER_TEMP"
-          $G get --folder root --path life-ops/_keys/sealbox-private.pem --out "$T/sealbox.pem" > /dev/null
+          tools/sealbox/fetch-key.sh "$T/sealbox.pem"
           $SB open - --key "$T/sealbox.pem" --out "$T/req.json" <<< "$PAYLOAD"
 
           jq '.invoice' "$T/req.json" > "$T/invoice.json"

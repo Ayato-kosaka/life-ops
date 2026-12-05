@@ -12,6 +12,7 @@ node tools/gdrive/gdrive.mjs stat  --folder <id> --path a/b/file.json   # また
 node tools/gdrive/gdrive.mjs get   --folder <id> --path a/b/file.json --out local.json
 node tools/gdrive/gdrive.mjs put   local.pdf --folder <id> [--path a/b] [--name 名前.pdf]
 node tools/gdrive/gdrive.mjs put   local.pdf --id <id> [--name 新しい名前.pdf]
+node tools/gdrive/gdrive.mjs find  --name 名前.pdf [--mine] [--parent <id>]   # フォルダを問わず探す（--contains で部分一致）
 node tools/gdrive/gdrive.mjs mkdir --folder <id> --path a/b
 node tools/gdrive/gdrive.mjs trash --id <id>
 ```

@@ -1,5 +1,7 @@
 # Claude Code のセッション（認証情報を持たない）から Google Drive を操作するためのワークフロー。
 # 機密データは sealbox で暗号化してやり取りする（使い方は CLAUDE.md「セッションから Google Drive を使う」）。
+#   export:    Google ドキュメント類を get するときの形式（例: スプレッドシートは
+#              application/vnd.openxmlformats-officedocument.spreadsheetml.sheet で全シートを取る）
 #   payload:   put する内容を tools/sealbox/public.key で暗号化したもの
 #   reply-key: 結果を暗号化するための公開鍵（呼び出し側が毎回作る）。結果はログの SEALED_RESULT: 行に出る
 name: gdrive
@@ -19,6 +21,9 @@ on:
       id:
         default: ""
       name:
+        default: ""
+      export:
+        description: Google ドキュメント類を get するときの出力 MIME（スプレッドシートは xlsx の MIME を推奨）
         default: ""
       payload:
         description: put する内容（sealbox で暗号化）
@@ -47,6 +52,7 @@ jobs:
           IN_PATH: ${{ inputs.path }}
           IN_ID: ${{ inputs.id }}
           IN_NAME: ${{ inputs.name }}
+          IN_EXPORT: ${{ inputs.export }}
           PAYLOAD: ${{ inputs.payload }}
           REPLY_KEY: ${{ inputs.reply-key }}
         run: |
@@ -62,7 +68,7 @@ jobs:
             $SB open - --key "$key" --out "$RUNNER_TEMP/payload" <<< "$PAYLOAD"
             args+=("$RUNNER_TEMP/payload")
           fi
-          for k in folder path id name; do
+          for k in folder path id name export; do
             var="IN_${k^^}"
             if [[ -n "${!var}" ]]; then args+=("--$k" "${!var}"); fi
           done

@@ -69,7 +69,7 @@ Claude Code（クラウド）のセッションには Google の認証情報を�
 起点フォルダは ID で指定する（My Drive 直下は `root`）。ファイル名・パスは入力として公開されるので、機密を含めない。
 1〜5 は `tools/gdrive/remote.sh` がまとめて行う（大きいファイルの分割送信 `push` も。使い方は `tools/gdrive/README.md`）。
 ほかのワークフロー（`archive.yml` など）も `tools/sealbox/dispatch.sh <workflow.yml> key=value...` で同じように呼べる。
-秘密鍵は secret の `SEALBOX_PRIVATE_KEY` があればそれを、無ければ Drive の鍵を使う（`tools/sealbox/fetch-key.sh`）。
+秘密鍵は secret の `SEALBOX_PRIVATE_KEY` があればそれを、無ければ Drive の鍵を使う（`tools/sealbox/fetch-key.sh`）。secret は本人の方針で入れていない（2026-12-07）。
 
 ## スキル
 

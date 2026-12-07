@@ -21,7 +21,7 @@
 | GitHub Issues | 本人が「続ける」と決めた未完了タスク、本人へのヒアリング | — |
 
 - 暗号化は `tools/sealbox/public.key` で行う（セッションでもできる）。復号できるのは Actions だけで、
-  秘密鍵は secret の `SEALBOX_PRIVATE_KEY`、無ければ Drive の `life-ops/_keys/` から取る（`tools/sealbox/fetch-key.sh`）。
+  秘密鍵は secret の `SEALBOX_PRIVATE_KEY`、無ければ Drive の `life-ops/_keys/` から取る（`tools/sealbox/fetch-key.sh`）。secret は本人の方針で入れていない（2026-12-07）。
 - セッションが暗号化したファイルを読むときは `tools/lifelog/archive.sh open`（`archive.yml` が復号し、使い捨ての鍵で暗号化し直して返す）。
 - 元データはリポジトリに入れない（大きく、他人の発言や口座の番号をそのまま含むため）。リポジトリには、そこから抜き出したレコードを置く。
 

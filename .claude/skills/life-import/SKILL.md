@@ -55,15 +55,40 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
   - **Gmail・Drive・カレンダー・Slack**: MCP のコネクタ。どのアカウントに繋がっているかを最初に確かめる（仕事用と個人用が混ざる）。
   - **Drive の表**: `tools/gdrive/remote.sh get id=<ID> export=<xlsx の MIME>`。スプレッドシートは text/plain では取れない。
   - **ログインが要るサイト（SNS の DM・銀行・送金サービス）**: EC2 の Chrome（live-streaming の `ec2-chrome`）。
-    - **パスワードは打たない。** ログインが残っていなければ、本人が打つ 1 手の直前（EC2 を起こし、遠隔デスクトップにログイン画面を出す）まで用意し、`github-message` で知らせる。
+    - **パスワードは打たない。** ログインが残っていなければ、本人が打つ 1 手の直前（EC2 を起こし、遠隔デスクトップにログイン画面を出す）まで用意し、`github-message` で知らせる。スマホでの承認・QR の読み取りが要るときも、その画面を出してから知らせる。
+    - 待つあいだは 1 分おきに見るだけ。ログインできたかは URL の文字列ではなく、ホスト名とページの中身で見る（SNS のアカウントで入るサービスは、二段階認証の URL に戻り先が入っていて取り違えた）。本人が遠隔デスクトップを触っているあいだは、ほかのタブを前に出さない。
     - 銀行は読むだけ（送金・設定変更・同意をしない）。
-    - EC2 の 30 分の自動停止は止めない。**使用中の札は取ったプロセスが必ず返す。** 2026 年は札が残って約 40 分、自動停止が効かなかった。終わったら `ec2.py stop` まで見届ける。
-    - 銀行の CSV は期間の外の行も入っている。期間で切る。文字コードは cp932 のことがある。
-    - Wise は通貨ごとに 1 ファイル（取引 0 の通貨も見出しだけで出る）。
-  - **スマホにしか無いもの（WhatsApp など）**: 本人に書き出しを頼む。手順は Issue に書く。
+    - EC2 の 30 分の自動停止は止めない。**使用中の札は取ったプロセスが必ず返す。** 2026 年は札が残って約 40 分、自動停止が効かなかった。
+      裏の `ec2.py hold` は、`run_in_background` を止める道具で止めるか、`ec2.py hold` の pid を全部止める（`ps | grep | head -1` は外側のシェルを拾い、python が札を持ったまま残った）。`ec2.py queue` が「どの列も空いている」と言うのを見てから `ec2.py stop`。
+    - **明細・DM の書き出しを `ec2.py get` でそのまま持ち帰らない。** `get` は中身を SSM のコマンドの出力に載せるので、AWS の Run Command の履歴と EC2 の SSM の記録に残る（ログは消さない決まり。ec2-chrome 4）。手元で使い捨ての鍵の組を作り、公開鍵だけを EC2 に置いて、EC2 の上で暗号化してから `get` し、手元で開く（形は下の「EC2 から暗号化して持ち帰る」）。持ち帰ったら EC2 の書き出しを消し、タブを閉じる。2026 年の銀行の明細は暗号化せずに持ち帰ってしまった。
+    - 日本の銀行は Chrome を日本語で起こす（`--accept-lang=ja-JP,ja --lang=ja`）。英語だと翻訳の覆いが出て押せなかった。
+    - ソニー銀行: 入口は sonybank.jp。円は「通帳」→「普通預金取引履歴」→ CSV。外貨は「残高」→ 外貨預金の詳細 →「外貨入出金履歴CSV一括ダウンロード」（期間を選んでも全期間が入る）。cp932、日付は `YYYY年M月D日`。
+    - Wise: 「取引明細とレポート」→「明細を作成する」。全通貨を選んで CSV にすると、通貨ごとの CSV が zip 1 つで落ちる（1 つずつ作ると失敗した。取引 0 の通貨も見出しだけで出る）。期間は 1 年まで。UTF-8（BOM つき）、日付は `DD-MM-YYYY`。カード払いの説明に店と都市が入る。
+    - ダウンロードは CDP の `Browser.setDownloadBehavior`（置き場は ubuntu の持ち物）で落とし、`.crdownload` が消えるまで待つ。
+    - 銀行の CSV は期間の外の行も入っている。期間で切る。
+  - **Instagram の DM**: アカウントセンターの「Export your information」→ Create export → Instagram のプロフィール → Export to device。Customize information は「Clear all」を**残りが無くなるまで先頭から**押し（押すと「Select all」に変わり、番号で回すと飛ぶ）、Messages だけに戻す。期間は Last year、Format は JSON（行を押しても変わらないことがある。右の丸を押して確かめる）、画質は Lower。ここまで AI が選ぶ。Start export でパスワードを聞かれるので、そこで知らせる。できあがるとメールが来て、4 日のうちに同じ画面から落とす。
+  - **WhatsApp**: Web に書き出しは無い。WhatsApp Web を EC2 の Chrome で開き、QR を本人のスマホで読み取ってもらい、トークの画面から読む。
   - **本人が添付したファイル**: そのまま `raw/` に置く。
 - **元のファイルは Drive の `life-ops/archive/raw/<YYYY>/<source>/` へ**: `remote.sh push <file> folder=<life-ops の ID> path=archive/raw/<YYYY>/<source>`。
   ワークフローの入力（ファイル名・パス）は公開の実行ログに出る。銀行の CSV は名前に口座の番号が入るので、**`tar.gz` にまとめて番号の無い名前で送る。**
+
+### EC2 から暗号化して持ち帰る
+
+```sh
+# 手元
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out <スクラッチ>/reply.pem
+openssl pkey -in <スクラッチ>/reply.pem -pubout -out <スクラッチ>/reply.pub
+ec2.py put <スクラッチ>/reply.pub /home/ubuntu/xfer/reply.pub          # 公開鍵だけ。ログに残ってよい
+# EC2（ec2.py run。umask 077 で）
+openssl rand -out k 32
+tar czf - <書き出し> | openssl enc -aes-256-cbc -pbkdf2 -salt -pass file:k -out data.enc
+openssl pkeyutl -encrypt -pubin -inkey reply.pub -pkeyopt rsa_padding_mode:oaep -in k -out k.enc && rm -rf k <書き出し>
+# 手元: ec2.py get で k.enc と data.enc を持ち帰って開く
+openssl pkeyutl -decrypt -inkey reply.pem -pkeyopt rsa_padding_mode:oaep -in k.enc -out k
+openssl enc -d -aes-256-cbc -pbkdf2 -pass file:k -in data.enc | tar xzf - -C raw/<source>/ && rm k k.enc data.enc
+```
+
+2026-12-07 に往復を確かめた。開いたら EC2 の `data.enc` `k.enc` を消し、終わったら `reply.pem` を消す。
 
 ## 3. 抜き出し（源ごとに 1 エージェント）
 
@@ -74,6 +99,14 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
   - 終える前に `validate` エラー 0
   - 報告は 15 行
   - 金額の源なら「報告にも問いにも金額を書かない」
+- 源ごとの読み方（依頼文の「源の読み方」に写す）:
+  - Gmail: 全件は読まない。種類ごとに検索する（送信済み・予約と移動・手続き・仕事・カードと振込の通知）。カードの通知は 1 通ずつにせず、月×通貨の件数を secret の metric にする。移動は利用日で書く。
+  - 表: シートごとに読むか決める。他人の連絡先・端末の番号のシートは開かない。その年の行が無いシートは数えるだけ。
+  - 配信の議事録: 月の目次を全部読み、移動・発表・節目の回だけ本文を開く。文字起こしとチャットは grep だけ。
+  - GitHub: 本人の発言は search の `commenter:`・`author:` で絞る。署名のある bot・AI の代筆は本人の発言にしない。履歴は API で取る（clone は浅い）。
+  - 仕事のコネクタ: 読み取りの道具だけ。最初の記録の日付を coverage に書く。
+  - 居場所の背骨は、旅の表の宿泊の表・カード払いの通貨と都市・配信の題（国境・出国の回）。
+  - quote が原文の部分文字列かを機械で確かめてから返させる。
 - 戻ってきたら、エージェントの報告の数字を信じず `lifelog.mjs validate` を自分で回す。
 - 2026 年の実測: 11 源（ヒアリングと銀行 3 つを含む）。1 源 15〜30 分。
   - 目標・カウンセリングの Issue 454
@@ -98,6 +131,8 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 - 予定と実績は merge しない（link）。
 - 違う日の出来事は merge しない。
 - 迷ったら keep_apart（束ねすぎは戻せない）。
+- 自分の口座どうしの移し替えは両方の明細に出る。支出として二度数えず link でつなぐ（受け取り側の日付が 1 日ずれることがある）。
+- お金の日付はメールではなく明細を正にする。カード払いの通貨と都市から引いた国は `ai_inference`。
 - 統合後の id（`L<YYYY>-<hash>`）は束ねた源の id から決まるので、源を足しても同じ群なら変わらない。
 
 ## 5. 下書きと総括
@@ -119,6 +154,7 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 5. **総括を自分で書く**: `work<YYYY>/review/summary.md`（全体版）と `review-public/summary.md`（公開版）。
    - 順番は、ひとことで → 数字で見る（年の量を表で。根拠 id つき）→ 年の物語（四半期ごと）→ 居場所 → 目標と実績 → 全方位の評価と KPT → 判断の変遷 → 学びと続け方 → やり残したことの棚卸し → 年末に続いているもの → 空白。
    - 数字は、本人が確かめ先に挙げた表（配信サイトの月別表・アプリの利用者の統計など）から取り直す。発表された値と違えば両方書く。
+   - 確かめ先（2026 年）: 日付は live-streaming の `streams/<YYYY>/<MM>.md`（配信ごとの日本時間の日時と題）。月のタップは `site/content/months.ts` の `taps`（月末配信アーカイブのリアクションの合算）。アプリの月別の利用者は `app/daily_user_stats/` の画面が読む口。足りなければ EC2 の YouTube Studio（読むだけ）。ほかのリポジトリの写しはセッションの枝にいることがあるので、既定の枝を取ってから読む。
    - 4 本の出力から書き、id を残す。
    - 公開版は国の単位まで。健康・お金・家族・内面・仕事の相手は書かない。
 6. **振り返りのプロンプトを作る**: 本人が自分で一年を振り返るための、音声チャット用のプロンプト（ひな形は `prompts/annual-reflection.md`）。
@@ -162,6 +198,8 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 - 未完了の「続ける／やめる」・翌年の目標・期限のある手続きは聞かない。本人は別にタスクを管理している（2026-12-07「タスク管理は別でやってるので」）。
 - 本人が答えなかった重い問い（健康・お金・内面）は、重ねて聞かない。
 - 答えは、本人の発言として `ledger/hearing.jsonl` に新しいレコードで足す（`epistemic: self_statement`、出典は Issue のコメントかチャット）。元のレコードは直さない。足したら 4 から置き直す。
+- チャットの答えは、セッションの記録（`~/.claude/projects/…/<セッション>.jsonl` の user の発言）から原文を取り出して quote にする。手で写さない（音声の書き起こしは誤字も含めて原文）。部分文字列であることを確かめてから足す。
+- 本人が確かめ先を挙げたら、調べ直した事実は `ledger/factcheck.jsonl` に足す（`epistemic: fact`、ref はファイルと行、quote はその行）。元は直さず、`resolve.json` の link でつなぐ。
 - `github-message` で投げたコメントには、署名（`_Generated by [Claude Code](https://claude.ai/code)_`）が付かない。投稿後にコメントを編集して足す。末尾の `<!-- github-message:... -->` は消さない。
 
 ## 8. 振り返りを取り込む
@@ -180,7 +218,7 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 ## 月ごと・過去の年を足す
 
 - **月を足す**:
-  1. `archive.sh open <YYYY> <作業ディレクトリ> 'ledger/*'` で源ごとの ledger を取り出す。
+  1. `archive.sh open <YYYY> <作業ディレクトリ> 'ledger/*'` で源ごとの ledger を取り出す。取り出したら `ledger/merged.jsonl` を `final/` へ、`ledger/resolve.json` を `merge/` へ移す（統合済みのものが `ledger/*.jsonl` に混ざると、dupes が自分自身と重なり、merge で二重になる）。
   2. その月の分を源ごとに追記する。id は源ごとの連番の続きにする。
   3. 4 から回す。publish し直すと、保留していた旅・移動も期間が過ぎた分から出る。
 - **過去の年**: 同じ流れで `archive/<その年>/` を作る。年をまたぐ事実は起きた年の ledger に置き、`link:` で結ぶ。
@@ -191,7 +229,7 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 - Drive の中で本人がフォルダを動かすと、パス指定の取り出しが全部止まる → 鍵は名前で探す（`fetch-key.sh`）。ID 指定を使う。
 - workflow_dispatch の入力は合計 65,535 字まで → 大きいファイルは `remote.sh push`（分けて送り Drive 側でつなぐ）。返りはログの 1 行で 1MB 弱まで通った。
 - AWS の CLI はセッションの環境変数の鍵が優先される → `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN AWS_PROFILE=sandbox aws ...`。
-- セッションの GitHub 経路は secret を書き込めない → secret が要るなら本人の作業として Issue に書く。
+- セッションの GitHub 経路は secret を書き込めない。secret は使わない方針（2026-12-07 本人）なので、鍵は Drive から取る（`fetch-key.sh`）。本人に secret を頼まない。
 
 **レコードと統合**
 - 抜き出しのエージェントは自由なタグを付ける（`milestone` など）→ 道具が使うタグは `@` で始めて予約する（`@timeline`）。

@@ -11,6 +11,7 @@
 2. `public` のレコードと、そこから作った成果物は平文で置く。`private`（健康・家族・恋愛・内面）と `secret`（金額・口座・他人の素性）を含むものは
    `tools/sealbox` で暗号化して `archive/<YYYY>/sealed/` に置く。復号は Actions（`archive.yml`）だけが行い、呼び出し側の使い捨ての鍵で暗号化し直して返す。
 3. 秘密鍵は GitHub の secret `SEALBOX_PRIVATE_KEY` を優先し、無ければ従来どおり Drive の `life-ops/_keys/` から取る。
+   （2026-12-07 本人の方針）secret は入れない。鍵は Drive のものだけを使う。secret を入れる作業を本人に頼まない。
 4. 元データ（書き出したファイル）は Drive の `life-ops/archive/raw/` に置き、リポジトリには入れない。
 
 ## 背景と選択肢

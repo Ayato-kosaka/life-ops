@@ -11,7 +11,7 @@ node tools/sealbox/sealbox.mjs open <file|-> --key <秘密鍵PEM> [--out <file>]
 
 - 方式: RSA-OAEP(SHA-256, 3072bit) で AES-256-GCM の鍵を包む。平文は gzip してから暗号化する。
 - **セッション → Actions**: `public.key`（このディレクトリ）で暗号化する。対の秘密鍵は Actions が実行時に `fetch-key.sh` で取得する。
-  secret の `SEALBOX_PRIVATE_KEY` があればそれを、無ければ Google Drive の `life-ops/_keys/sealbox-private.pem` を使う
+  secret の `SEALBOX_PRIVATE_KEY` があればそれを、無ければ Google Drive の `life-ops/_keys/sealbox-private.pem` を使う（secret は本人の方針で入れていない。2026-12-07）
   （その場所に無ければ、自分が持ち主の同名ファイルを 1 件だけ探す。Drive の中で `life-ops` フォルダを動かしても止まらない）。
 - **リポジトリに置く**: 人生アーカイブの `archive/<YYYY>/sealed/` は `public.key` で暗号化したファイル（`tools/lifelog/archive.sh`）。
   鍵は `sealbox-setup` ワークフローで作る。

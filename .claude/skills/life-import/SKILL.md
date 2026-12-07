@@ -6,7 +6,7 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 # 人生データの取り込みと総括
 
 置き場と決まりは `governance/life-archive.md`、道具は `tools/lifelog/`（`lifelog.mjs` と `archive.sh`）、レコードの形は `tools/lifelog/schema.json`。
-このフォルダには抽出の依頼文の型 `brief.md`、分析の依頼文の型 `synth-brief.md`、振り返りのプロンプトを埋める `reflection.py`、成果物を組み立てる `assemble.py` がある。
+このフォルダには抽出の依頼文の型 `brief.md`、分析の依頼文の型 `synth-brief.md`、振り返りのプロンプトを埋める `reflection.py`、成果物を組み立てる `assemble.py`、WhatsApp Web を EC2 で読む `whatsapp_web.py` と字にする `whatsapp_text.py` がある。
 
 **向きは過去。** 何をしたかを正しく残すのが目的で、タスク管理ではない。未完了は棚卸しにとどめ、続ける・やめるの推奨や翌年の目標の候補は、本人が求めたときだけ出す（2026-12-07 の本人の方針）。
 最初の実施は 2026 年（#139・#141）。数字の目安はそのときの実測。
@@ -56,6 +56,8 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
   - **Drive の表**: `tools/gdrive/remote.sh get id=<ID> export=<xlsx の MIME>`。スプレッドシートは text/plain では取れない。
   - **ログインが要るサイト（SNS の DM・銀行・送金サービス）**: EC2 の Chrome（live-streaming の `ec2-chrome`）。
     - **パスワードは打たない。** ログインが残っていなければ、本人が打つ 1 手の直前（EC2 を起こし、遠隔デスクトップにログイン画面を出す）まで用意し、`github-message` で知らせる。スマホでの承認・QR の読み取りが要るときも、その画面を出してから知らせる。
+    - **前に出す**: 束ごとに Chrome の窓が別なので、`Page.bringToFront` ではタブが前に出ても窓は前に出ない。`DISPLAY=:20 XAUTHORITY=/home/ubuntu/.Xauthority` で `xdotool search --onlyvisible --class chrome` → 窓の名前を見て `xdotool windowactivate --sync <窓>`。知らせる前に `xdotool getactivewindow getwindowname` で前の窓を確かめる（2026 年は Meta のパスワードの窓が WhatsApp の窓の後ろに隠れたまま知らせ、本人は入れられなかった）。
+    - 本人が「入れた」と言ったら、入力欄と `desktop-input idle`（最後の本物の入力が何ミリ秒前か）で確かめてから進む。
     - 待つあいだは 1 分おきに見るだけ。ログインできたかは URL の文字列ではなく、ホスト名とページの中身で見る（SNS のアカウントで入るサービスは、二段階認証の URL に戻り先が入っていて取り違えた）。本人が遠隔デスクトップを触っているあいだは、ほかのタブを前に出さない。
     - 銀行は読むだけ（送金・設定変更・同意をしない）。
     - EC2 の 30 分の自動停止は止めない。**使用中の札は取ったプロセスが必ず返す。** 2026 年は札が残って約 40 分、自動停止が効かなかった。
@@ -66,8 +68,14 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
     - Wise: 「取引明細とレポート」→「明細を作成する」。全通貨を選んで CSV にすると、通貨ごとの CSV が zip 1 つで落ちる（1 つずつ作ると失敗した。取引 0 の通貨も見出しだけで出る）。期間は 1 年まで。UTF-8（BOM つき）、日付は `DD-MM-YYYY`。カード払いの説明に店と都市が入る。
     - ダウンロードは CDP の `Browser.setDownloadBehavior`（置き場は ubuntu の持ち物）で落とし、`.crdownload` が消えるまで待つ。
     - 銀行の CSV は期間の外の行も入っている。期間で切る。
-  - **Instagram の DM**: アカウントセンターの「Export your information」→ Create export → Instagram のプロフィール → Export to device。Customize information は「Clear all」を**残りが無くなるまで先頭から**押し（押すと「Select all」に変わり、番号で回すと飛ぶ）、Messages だけに戻す。期間は Last year、Format は JSON（行を押しても変わらないことがある。右の丸を押して確かめる）、画質は Lower。ここまで AI が選ぶ。Start export でパスワードを聞かれるので、そこで知らせる。できあがるとメールが来て、4 日のうちに同じ画面から落とす。
-  - **WhatsApp**: Web に書き出しは無い。WhatsApp Web を EC2 の Chrome で開き、QR を本人のスマホで読み取ってもらい、トークの画面から読む。
+  - **Instagram の DM**: アカウントセンターの「Export your information」→ Create export → Instagram のプロフィール → Export to device。Customize information は「Clear all」を**残りが無くなるまで先頭から**押し（押すと「Select all」に変わり、番号で回すと飛ぶ）、Messages だけに戻す。期間は Last year、Format は JSON（行を押しても変わらないことがある。右の丸を押して確かめる）、画質は Lower。ここまで AI が選ぶ。Start export でパスワードを聞かれるので、そこで知らせる。
+    - できあがるとメールが来て（2026 年は依頼から 1 時間ほど・167 MB）、**4 日のうちに**同じ画面の「Available downloads」から落とす。「Download」を押すと「Download your files」の窓が出る。その中の**幅のある `role=button` の Download を座標で押す**（隠れた `<a>` を押しても落ちない）。
+    - 落とす前に**もう一度パスワードを聞かれる**（作るときと落とすときの 2 回）。その窓を前に出してから知らせる（下の「前に出す」）。
+  - **WhatsApp**: Web に書き出しは無い。WhatsApp Web を EC2 の Chrome（束 `whatsapp`）で開き、QR を本人のスマホで読み取ってもらい、`whatsapp_web.py` を EC2 の裏で回してトークを 1 件ずつ読む（使い方は頭の説明。持ち帰りは下の暗号化、字にするのは `whatsapp_text.py`）。
+    - **Web が持っているのは端末から同期した分だけ。** トークを上へ流して `Use WhatsApp on your phone to see older messages from before <日付>` が出たら、それより前はスマホにしか無い。2026 年は 9/8（Web を繋ぐ 3 か月前）より前が 1 件のトークで切れ、ほかは Web が持つ分を読み切った（54 件・457 通、1 月は 0 通）。範囲の限りは coverage に書く。それより前が要るトークは、本人にスマホの「トークをエクスポート」（メディアなし）を頼むしかない。
+    - 一覧は仮想化されていて、流すと行の入れ物が使い回される。**行を番号で持たない。** 題（`span[title]`）で探し、`scrollIntoView` して少し待ってから**探し直し**、一覧の枠の中にあるのを確かめてから `[role=gridcell][tabindex="0"]` を押す。開けたかは `#main header` に題が入ったかで見る（初回は番号で押して 48 件中 39 件が開けなかった）。
+    - 未読のあるトークは開かない（開くと相手に既読が付く）。
+    - ログに出すのは番号と件数だけ。画面の文字を拾ってログに出すと本文が混ざる（2026 年は「古い分を読む」の案内を探した字にトークの 1 行が入り、SSM の記録に残った）。
   - **本人が添付したファイル**: そのまま `raw/` に置く。
 - **元のファイルは Drive の `life-ops/archive/raw/<YYYY>/<source>/` へ**: `remote.sh push <file> folder=<life-ops の ID> path=archive/raw/<YYYY>/<source>`。
   ワークフローの入力（ファイル名・パス）は公開の実行ログに出る。銀行の CSV は名前に口座の番号が入るので、**`tar.gz` にまとめて番号の無い名前で送る。**
@@ -230,6 +238,9 @@ openssl enc -d -aes-256-cbc -pbkdf2 -pass file:k -in data.enc | tar xzf - -C raw
 - workflow_dispatch の入力は合計 65,535 字まで → 大きいファイルは `remote.sh push`（分けて送り Drive 側でつなぐ）。返りはログの 1 行で 1MB 弱まで通った。
 - AWS の CLI はセッションの環境変数の鍵が優先される → `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN AWS_PROFILE=sandbox aws ...`。
 - セッションの GitHub 経路は secret を書き込めない。secret は使わない方針（2026-12-07 本人）なので、鍵は Drive から取る（`fetch-key.sh`）。本人に secret を頼まない。
+
+- EC2 の窓を `Page.bringToFront` で前に出したつもりで知らせたら、パスワードの窓は別の窓の後ろだった → `xdotool` で窓を前に出し、前の窓の名前を見てから知らせる（2 の「前に出す」）。
+- WhatsApp Web の一覧を番号で押して、大半のトークが開けなかった → 題で探し直して押す（2 の WhatsApp）。
 
 **レコードと統合**
 - 抜き出しのエージェントは自由なタグを付ける（`milestone` など）→ 道具が使うタグは `@` で始めて予約する（`@timeline`）。

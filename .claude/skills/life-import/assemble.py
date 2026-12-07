@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""作業ディレクトリの成果物（review/ と review-public/）を組み立てる。SKILL.md の 5-5 で使う。
+"""作業ディレクトリの成果物（review/ と review-public/）を組み立てる。SKILL.md の 5-7 で使う。
 
   python3 .claude/skills/life-import/assemble.py <スクラッチ> <YYYY>
 
@@ -7,6 +7,7 @@
   synth/{goals,decisions,learnings,open-items,handover-<翌年>}[.public].md   分析の 4 本の出力
   synth/months[.public].md                                                   月別の物語（## YYYY-MM で区切る）
   synth/places.md  synth/knowledge-candidates.md  synth/questions-{A,B,C,D}.md
+  synth/reflection-prompt[.public].md                                         振り返りのプロンプト（reflection.py が作る。無ければ置かない）
   final/review/                 lifelog render の下書き（全体版）
   final/review-public-render/   lifelog render の下書き（public.jsonl から）
   final/adjudication-notes.md   統合の判定で見つけた食い違い
@@ -73,10 +74,16 @@ def build(dst, render, suffix, extra):
         wr(f"{dst}/months/{f}", head + re.sub(r"^## ", "### ", body, flags=re.M))
 
 
+def prompt(suffix):
+    p = f"{S}/synth/reflection-prompt{suffix}.md"
+    return {"reflection-prompt.md": p} if os.path.exists(p) else {}
+
+
 build(f"{W}/review", f"{S}/final/review", "", {
     "places.md": f"{S}/synth/places.md",
     "knowledge-candidates.md": f"{S}/synth/knowledge-candidates.md",
     "contradictions.md": f"{S}/final/adjudication-notes.md",
+    **prompt(""),
 })
 q = f"# 本人に聞くこと（{YEAR}）\n\n分析の 4 本が記録から決められなかったこと（1〜4 章）と、レコードごとの問い（5 章）。\n\n"
 for i, k in enumerate("ABCD", 1):
@@ -85,5 +92,5 @@ for i, k in enumerate("ABCD", 1):
 rq = re.sub(r"^# [^\n]*\n", "", rd(f"{S}/final/review/questions.md"), count=1)
 q += "## 5. レコードごとの問い\n\n" + re.sub(r"^#", "##", rq, flags=re.M)
 wr(f"{W}/review/questions.md", q)
-build(f"{W}/review-public", f"{S}/final/review-public-render", ".public", {})
+build(f"{W}/review-public", f"{S}/final/review-public-render", ".public", prompt(".public"))
 print(f"組み立てた: {W}/review/ と {W}/review-public/（summary.md は自分で書く）")

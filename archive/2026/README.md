@@ -11,14 +11,15 @@
 
 | 読みたいもの | 公開版（平文） | 全体版（暗号化） |
 |---|---|---|
-| 総括（年の物語・目標と実績・判断の変遷・学び・2027 年への引き継ぎ） | `review/summary.md` | `sealed/review/summary.md.sealed` |
+| 総括（数字・年の物語・目標と実績・判断の変遷・学び・年末に続いているもの） | `review/summary.md` | `sealed/review/summary.md.sealed` |
 | 年表（節目） | `review/timeline.md` | `sealed/review/timeline.md.sealed` |
 | 月別（物語と全レコード） | `review/months/` | `sealed/review/months/` |
 | 目標と実績・全方位の評価 | `review/goals.md` | `sealed/review/goals.md.sealed` |
 | 意思決定の変遷 | `review/decisions.md` | `sealed/review/decisions.md.sealed` |
 | 知識と学び・続け方 | `review/learnings.md` | `sealed/review/learnings.md.sealed`（健康・回復を含む） |
-| 未完了の整理 | `review/open-items.md` | `sealed/review/open-items.md.sealed` |
-| 2027 年への引き継ぎ | `review/handover-2027.md` | `sealed/review/handover-2027.md.sealed` |
+| やり残したことの棚卸し（続ける・やめるは決めていない） | `review/open-items.md` | `sealed/review/open-items.md.sealed` |
+| 年末に続いているもの・決まっている予定 | `review/handover-2027.md` | `sealed/review/handover-2027.md.sealed` |
+| 音声で一年を振り返るためのプロンプト | `review/reflection-prompt.md` | `sealed/review/reflection-prompt.md.sealed` |
 | 材料の濃さ（空白） | `review/gaps.md` | — |
 | 居場所・源どうしの食い違い・本人に聞くこと・知識の候補 | — | `sealed/review/places.md` `contradictions.md` `questions.md` `knowledge-candidates.md`（各 `.sealed`） |
 | レコード | `ledger/public.jsonl` | `sealed/ledger/merged.jsonl.sealed`・源ごとの ledger |
@@ -40,12 +41,15 @@
 | `docomo-bank` | 銀行の入出金明細（本人が添付した CSV） | 1〜11 月 | 17 |
 | `sony-bank` | ソニー銀行の入出金明細（円・外貨。EC2 の Chrome から） | 1/2〜12/5 | 53 |
 | `wise` | Wise の明細（JPY・USD・RON。ほか 16 通貨は取引 0） | 1/1〜12/5 | 59 |
-| `hearing` | 本人へのヒアリングの答え（life-ops#139） | 2026-12-05 | 9 |
+| `hearing` | 本人へのヒアリングの答え（life-ops#139 とチャット） | 2026-12-05・12-07 | 31 |
+| `factcheck` | 本人が挙げた確かめ先で調べ直した事実（配信のアーカイブの日付・配信サイトの月別表・アプリの利用者の統計） | 2026-12-07 | 9 |
 
-源をまたいで統合したあとは 2,502 件で、うち公開してよいものが約 1,450 件（銀行の明細はすべて暗号化する側）。統合の判定は `ledger/resolve.json` にある。
+源をまたいで統合したあとは 2,533 件で、うち公開してよいものが約 1,480 件（銀行の明細はすべて暗号化する側）。統合の判定は `ledger/resolve.json` にある。
 - 同じ事実の束ね: 69
-- 予定と実績のつながり: 92
+- 予定と実績・確かめ直した事実とのつながり: 130
 - 年表の節目: 120
+
+本人が確かめた続け方（持続的に走る方法）は、リポジトリの `knowledge/health/sustainable-pace.md` に移した。
 
 ## まだ入っていないもの
 

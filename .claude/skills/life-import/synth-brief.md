@@ -74,17 +74,16 @@
 2. `synth/knowledge-candidates.md` — `knowledge/` に移す候補の一覧（ドメイン: assets/legal/platform/finance/work/health のどれか、題、根拠 id、公開してよいか）
 3. `synth/questions-C.md` — 本人にしか分からないもの（最大 8。健康など重いものは「チャットで聞く」と印を付ける）
 
-## 担当 D: 未完了タスクと、<YYYY+1> 年への引き継ぎ
+## 担当 D: やり残したことの棚卸しと、年末に続いているもの
 
 ## 書くもの
 1. `synth/open-items.md`（全体版）と `synth/open-items.public.md`（公開版） — 未完了の候補（kind=todo/plan/goal/idea で status が planned/in_progress/unknown のもの）を整理した一覧。
    - 同じことの言い直しを束ねる（id を全部並べる）。実行の証拠（link や後の日付の実績）があるものは「済み」に移し、根拠 id を書く
    - 分類: (1) 期限や外部の手続きがあるもの（税・ビザ・ストア・請求など） (2) プロダクトの残作業 (3) 生活・旅 (4) いつかやりたいこと（idea・wishlist）
-   - 1 件ごとに: 何を／最後に触れた日／いまの状態（記録からの推測なら推測）／**推奨**（続ける・やめる・本人に聞く）と一言の理由
-   - 本人が「続ける」と決めるまで Issue にしない前提なので、本人が 1 件ずつ ✅/❌ を付けられるチェックリストの形にする
+   - 1 件ごとに: 何を／最後に触れた日／いまの状態（記録からの推測なら推測）。**続ける・やめるの推奨や ✅/❌ の欄は付けない**（棚卸しであって、タスク管理ではない。決めるのは本人で、本人が求めたときだけ別に出す）
    - 既存の GitHub Issue（life-ops・nanitabeyo・live-streaming・rocky-regi）で既に追っているものは、その Issue 番号を書き「既に Issue あり」とする
      （`gh api "repos/<owner>/<repo>/issues?state=open&per_page=100"` で確かめる。読むだけ）
-2. `synth/handover.md`（全体版）と `synth/handover.public.md`（公開版） — <YYYY+1> 年へ持っていくもの:
-   続いている取り組みとその現在地、決まっている予定、期限のある手続き、<YYYY> 年の学びから <YYYY+1> 年の目標を立てるときの材料（目標の候補 5〜8 個。各候補に根拠 id）、
-   やめた・手放したものの一覧（<YYYY+1> 年に蒸し返さないため）
+2. `synth/handover.md`（全体版）と `synth/handover.public.md`（公開版） — 年末に続いているもの:
+   続いている取り組みとその現在地、決まっている予定、やめた・手放したものの一覧（<YYYY+1> 年に蒸し返さないため）。
+   **目標の候補・推奨・最初の 1 か月の段取りは書かない**（翌年の目標は、本人が振り返りのあとで決める）
 3. `synth/questions-D.md` — 本人に聞かないと決まらないもの（最大 8）

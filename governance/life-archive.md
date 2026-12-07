@@ -33,8 +33,9 @@ archive/
 └── <YYYY>/
     ├── README.md                    # その年の源の一覧（何を・いつからいつまで・何件）と空白、成果物への入口
     ├── review/                      # 公開版（平文）
-    │   ├── summary.md               # 総括（年の物語・目標と実績・判断の変遷・学び・翌年への引き継ぎ）
+    │   ├── summary.md               # 総括（数字・年の物語・目標と実績・判断の変遷・学び・年末に続いているもの）
     │   ├── timeline.md  goals.md  decisions.md  learnings.md  open-items.md  handover-<翌年>.md  gaps.md
+    │   ├── reflection-prompt.md     # 音声で一年を振り返るためのプロンプト（ひな形は prompts/annual-reflection.md）
     │   ├── months/<YYYY-MM>.md      # その月の物語 ＋ その月の全レコード
     │   └── records/                 # 道具が書いた全件の一覧（目標・決定・学び・未完了）
     ├── ledger/

@@ -7,13 +7,14 @@
   synth/{goals,decisions,learnings,open-items,handover-<翌年>}[.public].md   分析の 4 本の出力
   synth/months[.public].md                                                   月別の物語（## YYYY-MM で区切る）
   synth/places.md  synth/knowledge-candidates.md  synth/questions-{A,B,C,D}.md
-  synth/reflection-prompt[.public].md                                         振り返りのプロンプト（reflection.py が作る。無ければ置かない）
+  synth/reflection-prompt[-<回>][.public].md                                  振り返りのプロンプト（reflection.py が作る。無ければ置かない）
   final/review/                 lifelog render の下書き（全体版）
   final/review-public-render/   lifelog render の下書き（public.jsonl から）
   final/adjudication-notes.md   統合の判定で見つけた食い違い
 書き出す先: <スクラッチ>/work<YYYY>/review/ と review-public/（summary.md は自分で書いて置いておく。ここでは触らない）
 公開版から公開しないレコードの [id] を外すのは、このあと `lifelog.mjs cite-check --public ... --strip` で行う。
 """
+import glob
 import os
 import re
 import shutil
@@ -75,8 +76,12 @@ def build(dst, render, suffix, extra):
 
 
 def prompt(suffix):
-    p = f"{S}/synth/reflection-prompt{suffix}.md"
-    return {"reflection-prompt.md": p} if os.path.exists(p) else {}
+    out = {}
+    for p in sorted(glob.glob(f"{S}/synth/reflection-prompt*{suffix}.md")):
+        m = re.fullmatch(rf"reflection-prompt(-\d+)?{re.escape(suffix)}\.md", os.path.basename(p))
+        if m:
+            out[f"reflection-prompt{m.group(1) or ''}.md"] = p
+    return out
 
 
 build(f"{W}/review", f"{S}/final/review", "", {

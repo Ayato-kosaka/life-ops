@@ -6,7 +6,7 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 # 人生データの取り込みと総括
 
 置き場と決まりは `governance/life-archive.md`、道具は `tools/lifelog/`（`lifelog.mjs` と `archive.sh`）、レコードの形は `tools/lifelog/schema.json`。
-このフォルダには抽出の依頼文の型 `brief.md`、分析の依頼文の型 `synth-brief.md`、振り返りのプロンプトを埋める `reflection.py`、成果物を組み立てる `assemble.py`、WhatsApp Web を EC2 で読む `whatsapp_web.py` と字にする `whatsapp_text.py` がある。
+このフォルダには抽出の依頼文の型 `brief.md`、分析の依頼文の型 `synth-brief.md`、振り返りのプロンプトを埋める `reflection.py`、成果物を組み立てる `assemble.py`、WhatsApp Web を EC2 で読む `whatsapp_web.py` と字にする `whatsapp_text.py`、ChatGPT の共有リンクの会話を書き起こしにする `chatgpt_share.py` がある。
 
 **向きは過去。** 何をしたかを正しく残すのが目的で、タスク管理ではない。未完了は棚卸しにとどめ、続ける・やめるの推奨や翌年の目標の候補は、本人が求めたときだけ出す（2026-12-07 の本人の方針）。
 最初の実施は 2026 年（#139・#141）。数字の目安はそのときの実測。
@@ -22,7 +22,7 @@ description: 過去の一定期間（年・月）の活動・経験・思考・�
 | 5. 下書きと総括 | 道具 → 分析のエージェント 4 本 → 自分 | `merged.jsonl` | `work<YYYY>/review/`（全体版）と `review-public/`（公開版）、振り返りのプロンプト | `cite-check` と `public-check` が 0 件 |
 | 6. 置く | 自分 | 作業ディレクトリ | `archive/<YYYY>/`、PR、Drive の写し | マージし、復号の往復が元と一致した |
 | 7. ヒアリング | 自分 → 本人 | 各段の `questions` | 本人の答え | 答えを ledger に足して置き直した |
-| 8. 振り返りを取り込む | 本人（ChatGPT の音声）→ 自分 | 本人が貼った振り返りのまとめ | `hearing.jsonl` のレコード | 足して置き直した |
+| 8. 振り返りを取り込む | 本人（ChatGPT の音声）→ 自分 | 本人が貼った振り返りのまとめか、会話の共有リンク | `hearing.jsonl` のレコード・`review/reflection-<回>.md`・続きの回のプロンプト | 足して置き直した |
 | 9. 移す | 自分 | 本人の答え | `decisions/`・`knowledge/`（本人が求めれば Issue） | 本人が決めたものだけ移した |
 
 作業はすべてセッションのスクラッチパッドで行い、リポジトリには 6 で `archive.sh publish` を通したものだけを入れる。並びは次のとおり。
@@ -212,10 +212,19 @@ openssl enc -d -aes-256-cbc -pbkdf2 -pass file:k -in data.enc | tar xzf - -C raw
 
 ## 8. 振り返りを取り込む
 
-本人が `reflection-prompt.md` で ChatGPT と振り返り、最後の「まとめて」の出力を貼ってきたら:
-- 「本人の言葉」の節（月ごとの気分・山と谷・自己採点・判断の見直し・4Ls・題名など）は `hearing.jsonl` に足す。`epistemic: self_statement`、出典は `chat`、ref は「ChatGPT の音声での振り返り（本人が貼ったまとめ）」、日付は振り返った日。気分の点や自己採点は `kind: metric`。
-- 「記録の訂正」は、該当するレコードを `link:` で指す新しいレコードにする（元は直さない）。
-- 「聞き手の見立て」は ChatGPT の解釈なので `ai_inference` にするか、入れない。
+本人が `reflection-prompt.md` で ChatGPT と振り返ったら、最後の「まとめて」の出力か、会話の共有リンクが来る。
+- **共有リンクなら、会話を全部読む。** まとめが出ないまま終わることがある（2026 年の第 1 回は 1 時間 45 分・1,279 発話で、まとめは無かった）。
+  - `curl -s https://chatgpt.com/backend-api/share/<共有 id> -o <スクラッチ>/share.json` → `python3 .claude/skills/life-import/chatgpt_share.py text share.json transcript.md`（共有ページの HTML には会話が入っていない）。
+  - 段ごとにメモを取りながら全部読む。共有リンクと書き起こしはスクラッチだけに置き、リポジトリにも公開の場にも書かない。書き起こしには他人の名前が出るので、記録には役割で書く。
+- **本人の言葉**は `hearing.jsonl` に足す。`epistemic: self_statement`、出典は `chat`、日付は振り返った日。気分の点や自己採点は `kind: metric`。
+  - ref は「ChatGPT の音声での振り返り（第 <回> 回・…）[n]」（n は書き起こしの番号）、quote は n 番の本人の発話の部分文字列。音声は短い発話に分かれるので、引用は 1 つの発話の中から取り、1 件に出典を何本か付ける。足したら `chatgpt_share.py check transcript.md ledger/hearing.jsonl` で確かめる。
+  - ChatGPT が取り違えて本人が言い直したところは、言い直しを正にする。
+  - 振り返りをしたこと自体（日時・長さ・扱えた段）は `kind: event`・`epistemic: fact` の 1 件にする。
+- **記録の訂正**は、該当するレコードを `link:` で指す新しいレコードにする（元は直さない）。本人の言い方が記録とずれるだけ（「8 月ぐらいから」と記録の 7/27 など）なら訂正にせず、次の回で確かめる。
+- **聞き手の見立て**は ChatGPT の解釈なので `ai_inference` にするか、入れない。
+- **照らし合わせる**: 記録（`merged.jsonl`）、カウンセリングの Issue（同じ話が前に出ていないか。出ていれば、何が新しいか）、続け方の型（`knowledge/`）。食い違いは「本人の言葉／記録／扱い」の表にする。型と食い違うときは直す案だけ出し、直すかは本人が決める。
+- **整理を書く**: `work<YYYY>/review/reflection-<回>.md`（本人の言葉・場で出た気づき・記録との照合・カウンセリングとの重なり・扱えなかった段・見立て）と、公開版（アプリ・配信・AI・旅だけ）。`summary.md` に 1 節足す。
+- **扱えなかった段があれば、続きの回のプロンプトを作る**: `synth/reflection-followup-<回>[.public].md` に、前回に話したこと（本人の言葉の要約）・今回やる段・拾い損ねた論点・記録と照らして確かめたいことを書き、`reflection.py` を回すと `reflection-prompt-<回>.md` ができる（`assemble.py` が置く）。
 - 足したら 4 から置き直し、総括の全方位の評価に本人の自己採点を並べる。
 
 ## 9. 移す
@@ -241,6 +250,8 @@ openssl enc -d -aes-256-cbc -pbkdf2 -pass file:k -in data.enc | tar xzf - -C raw
 
 - EC2 の窓を `Page.bringToFront` で前に出したつもりで知らせたら、パスワードの窓は別の窓の後ろだった → `xdotool` で窓を前に出し、前の窓の名前を見てから知らせる（2 の「前に出す」）。
 - WhatsApp Web の一覧を番号で押して、大半のトークが開けなかった → 題で探し直して押す（2 の WhatsApp）。
+
+- ChatGPT の音声の聞き手は、特定の出来事から入る・話の途中で割り込む・答えたことを聞き直す・2 つ言った後半を落とす・来年の話へ進む・まとめを出さずに終える、をした（2026 年の第 1 回。本人が途中で 2 回進め方を直させた）→ ひな形の「話し方の決まり」9〜15 と 12 の段に足した。続きの回は「前回までに話したこと」を入れたプロンプトで始める（8）。
 
 **レコードと統合**
 - 抜き出しのエージェントは自由なタグを付ける（`milestone` など）→ 道具が使うタグは `@` で始めて予約する（`@timeline`）。

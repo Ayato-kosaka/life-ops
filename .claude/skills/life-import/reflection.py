@@ -8,13 +8,16 @@
   knowledge/health/sustainable-pace.md              持続的に走る方法（8 つの型の表）
   <スクラッチ>/synth/reflection-inputs[.public].md  自分で書く材料（下の見出しごと）
   <スクラッチ>/synth/months[.public].md             月別の物語（## YYYY-MM で区切る）
+  <スクラッチ>/synth/reflection-followup-<回>[.public].md  2 回目からの続きの回に渡す「前回までに話したこと」（あれば）
 書き出す先: <スクラッチ>/synth/reflection-prompt[.public].md（assemble.py が review/ と review-public/ に置く）
+  続きの回があれば reflection-prompt-<回>[.public].md も。初回の版の「前回までに話したこと」は「なし（初回）」になる。
 
 reflection-inputs の見出し（## で始める。中身はそのまま差し込む）:
   記録の範囲 / 数字 / 居場所 / 目標と実績 / 大きな判断 / 私の言葉 / 考えたいこと / AI の見立て
   （考えたいこと は、本人が誕生日や年末などに「これを考えたい」と言った話。無い年は書かなくてよい）
 渡す先は外のサービスなので、出典の [id] と「金額あり」の印をここで外す。金額そのものは材料に書かない。
 """
+import glob
 import os
 import re
 import sys
@@ -82,12 +85,19 @@ for suffix in ["", ".public"]:
         t = t.replace(ph, sec.get(k, "（記録なし）"))
     t = t.replace("{{月ごとの出来事・決めたこと・気分（出典の id は外す）}}", months(rd(f"{S}/synth/months{suffix}.md")))
     t = t.replace("{{型の一覧}}", pace())
-    left = re.findall(r"\{\{[^}]+\}\}", t)
-    if left:
-        sys.exit(f"埋まっていない: {left}")
-    head = (f"# {YEAR} 年を振り返る音声セッションのプロンプト\n\n"
-            f"ChatGPT などの音声チャットに渡す本文。ひな形は `prompts/annual-reflection.md`、記録はこのフォルダの各ファイル。"
-            f"区切り線から下が本文。\n\n---\n\n")
-    out = f"{S}/synth/reflection-prompt{suffix}.md"
-    open(out, "w", encoding="utf-8").write(head + strip(t) + "\n")
-    print(f"書いた: {out}（{len(strip(t))} 字）")
+    rounds = [("", "", "なし（初回）")]
+    for f in sorted(glob.glob(f"{S}/synth/reflection-followup-*{suffix}.md")):
+        n = re.match(r"reflection-followup-(\d+)", os.path.basename(f))
+        if n and f.endswith(f"{n.group(0)}{suffix}.md"):
+            rounds.append((f"-{n.group(1)}", f"（第 {n.group(1)} 回）", rd(f).strip()))
+    for tag, label, prev in rounds:
+        u = t.replace("{{前回までに話したこと}}", prev)
+        left = re.findall(r"\{\{[^}]+\}\}", u)
+        if left:
+            sys.exit(f"埋まっていない: {left}")
+        head = (f"# {YEAR} 年を振り返る音声セッションのプロンプト{label}\n\n"
+                f"ChatGPT などの音声チャットに渡す本文。ひな形は `prompts/annual-reflection.md`、記録はこのフォルダの各ファイル。"
+                f"区切り線から下が本文。\n\n---\n\n")
+        out = f"{S}/synth/reflection-prompt{tag}{suffix}.md"
+        open(out, "w", encoding="utf-8").write(head + strip(u) + "\n")
+        print(f"書いた: {out}（{len(strip(u))} 字）")

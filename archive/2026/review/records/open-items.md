@@ -3,7 +3,7 @@
 > 自動生成の下書き（tools/lifelog render）。**過去に「やる」と書いたもの。いまもやるかは本人が決める。** 続ける → Issue、やめる → abandoned、済んでいた → 実績を結ぶ。
 > （本人）= 本人の発言・記述、（推測）= AI の推測、印なし = 記録された事実。
 
-## TODO（40）
+## TODO（41）
 
 - 02 **2月はマップで開く割合を直す**（本人） — 2月はGoogleマップで開く割合（32%）など、お店を選ぶ画面を直す。 `live-streaming:streams/2026/01/2026-01-31_1858_WQbsQTaaoq8.md` [↗](https://www.youtube.com/watch?v=WQbsQTaaoq8) `streams-h1-0074`
 - 03-19 **インストールに繋げる方法を考える**（本人） — アプリのインストールに繋げるにはどうするか、外食と分かりにくい点をどうするかを朝会の課題にした。 `drive:人生管理/日報#2026-03-19` `drive-sheets-0137`
@@ -43,10 +43,11 @@
 - 11-04 **Google Play でトレーダー区分を申告** — Google Play から、アプリの配信を続けるためにトレーダー区分の申告を求められた。済ませたかは確かめていない。 `gmail:thread/1a1a8b3b64e40bdd` `gmail-0040`
 - 11-13 **返送PCの日本到着確認とインドでの受領**（本人） — 残る実行事項：EMS返送品の日本到着を確認し家族に動作・同梱品・外観を確認してもらう、友人の運搬可否・航空会社条件・インド入国時の申告条件を確認、2027年1月に実際にPCを受領。 [↗](https://github.com/Ayato-kosaka/life-ops/issues/131) [↗](https://github.com/Ayato-kosaka/life-ops/issues/131) `lifeops-issues-0197`
 - 11-23 **Text Search の日次枠を無料枠内へ下げる** — 本人の依頼で、Google Places Text Search の日次クォータを無料枠に収まる値（1 日 32 件）まで下げる作業を始めた。9/6 の「枠を上げない」とは逆方向。GCP の画面操作に本人の再ログインが要り、本人の操作待ちで止まっている。 [↗](https://github.com/Ayato-kosaka/nanitabeyo/issues/2177) `nanitabeyo-0104`
+- 11-26 **冬の周遊：予算上限とインド便を決める**（本人） — 11/26時点の判断待ちは①12月の予算上限、②インド行きの便。未回答のまま支払わない方針で、便・宿・SIMの購入、遅着受付や税の確認、シェンゲン滞在日数の計算などが残っている。Issueはオープンのまま。 [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) `lifeops-issues-0444`
 - 11-28 **予習の会・インド企画を島に出す**（本人） — 巻き込みの対策として、次の国の前後に予習の会を開く、インド旅のコンセプトとギリシャの予定をあやと島に出す、料理は予習してから作る、を挙げた。 `live-streaming:streams/2026/11/2026-11-28_2001_Al2BOIKF7Ns.md` [↗](https://www.youtube.com/watch?v=Al2BOIKF7Ns) `streams-h2-0336`
 - 12-02 **6月の滞在に向けシェンゲン日数を検証**（本人） — 6/16〜25の滞在を合法に確保するため、出入国実績・今後の予定・在留資格を整理して公式計算機で90/180日を検証し、GW・5月の欧州滞在を調整する必要がある。本人の欧州の住居・会社計画は未定。 [↗](https://github.com/Ayato-kosaka/life-ops/issues/136) [↗](https://github.com/Ayato-kosaka/life-ops/issues/136) `lifeops-issues-0448`
 
-## 予定（72）
+## 予定（71）
 
 - 2026 **3か月ごとに振り返って道を定める**（本人） — 勝ちの方向はまだ正直見えていないとし、探り探りで3か月ごとに振り返りをして進むべき道を定めると書いた。 `drive:人生管理/年報#2026` `drive-sheets-0017`
 - 01-23 **ジョージアはあと半年で出る**（本人） — ジョージアは1年いられるが、去年7月ごろ来たのであと半年ほどで出ないといけない。次の国は決めていない。旅行はもう面倒だと話した。 `live-streaming:streams/2026/01/2026-01-23_2159_egwcxcu7YYw.md` [↗](https://www.youtube.com/watch?v=egwcxcu7YYw) `streams-h1-0053`
@@ -107,13 +108,12 @@
 - 09-26 **来年夏にスウェーデン第2弾**（本人） — 来年夏にスウェーデン第2弾（北欧の他の国も）をやると話した。 `live-streaming:streams/2026/09/2026-09-26_1958_fuNbxQyO2Sw.md` [↗](https://www.youtube.com/watch?v=fuNbxQyO2Sw) `streams-h2-0203`
 - 11-19 **プロジェクトの順番を整理**（本人） — 進行中のプロジェクトを、バルカン旅→ルーマニア→東ヨーロッパ、次にインドのカレー旅、さらに先にノマドキッチンカー（ヨーロッパ一周）と整理した。 `live-streaming:streams/2026/11/2026-11-19_2200_KjB_aBsTIf0.md` [↗](https://www.youtube.com/watch?v=KjB_aBsTIf0) `streams-h2-0313`
 - 11-24 **年末24時間配信は登録者次第**（本人） — 登録者2000人（あと約25人）を前に、年末の24時間配信とギリシャ行きは「皆さんの頑張り次第」と話した。 `live-streaming:streams/2026/11/2026-11-24_2203_vXYYLJy1Uyc.md` [↗](https://www.youtube.com/watch?v=vXYYLJy1Uyc) `streams-h2-0325`
+- 11-26 **12/30までにアテネ、1月にインドへ**（本人） — 11/26時点の前提：スプリトの後、海岸沿いに南下して12/30までにギリシャ（アテネ）入り。11/20に1/10アテネ直行・1/11ムンバイ着を仮置きで了承したが、その後ムンバイ着は最早1/8以降可と改めて指定し、1/8発（1/9着）の乗継便が推奨された。ムンバイは1/22まで（会う予定あり）、1/23にゴアへ。購入は未実施。 [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) `lifeops-issues-0442`
 - 12 **マイクはセルビアで買う**（本人） — 2000人記念のマイクはセルビアで買うと話した。 `live-streaming:streams/2026/12/2026-12-04_2200_NecEObN9ZA0.md` [↗](https://www.youtube.com/watch?v=NecEObN9ZA0) `streams-h2-0349`
 - 12-02 **応援所（/tip）を公開する**（本人） — 12/2 時点で、応援所のページは公開前で、サイトのメニューからはまだリンクしていないと書いている。 `gmail:thread/1a235583b6888582` `gmail-0059`
 - 12-05 **キッチンカーは水面下で進めている**（本人） — キッチンカーは水面下で進めている。まだ先なので、ゆっくり考えている（2026-12-05 の本人の回答）。 `life-ops#139 comment 7446730745` `hearing-0006`
 - 12-07 **ChatGPT の音声で一年を振り返る**（本人） — 今年の振り返りを ChatGPT の音声チャットでやりたい。今年の中身を定量的に並べ、業界標準のカウンセリング兼ブレインストーミング兼振り返りができるプロンプトがほしい。振り返りは本人がやる（本人の答え）。 `life-import セッションのチャット（第3回への音声の答え）` `hearing-0031`
 - 12-31..2027-01-01 **年越し24時間配信をやりたい**（本人） — 年越しの24時間配信をやりたい（場所はルーマニアかクロアチア、のちにアテネ・ブドヴァ・ドブロヴニクも候補）。去年は6〜8時間、24時間配信は一昨年。 `live-streaming:streams/2026/10/2026-10-25_2201_KNgGbR0zdIc.md` [↗](https://www.youtube.com/watch?v=KNgGbR0zdIc) `live-streaming:streams/2026/10/2026-10-28_2202_la_OkustLkA.md` `streams-h2-0256`
-- 01 **送り返された PC は1月にムンバイで受け取る**（本人） — 日本へ送り返された PC は、1 月にムンバイに来てくれる人に持ってきてもらうつもり（本人の答え。音声の書き起こしでは「来てくれた町に」）。 `life-import セッションのチャット（第3回への音声の答え）` `hearing-0029`
-- 01 **1月はトルコ経由でインドへ**（本人） — 来年1月にトルコへ行く（インドへの飛行機がトルコ発のため）。トルコ料理を食べたい。 `live-streaming:streams/2026/11/2026-11-05_2159_rrGvgfbFNIc.md` [↗](https://www.youtube.com/watch?v=rrGvgfbFNIc) `streams-h2-0281`
 - 01-15 **2027年1月15日ごろムンバイからインドへ** — 企画書では、2027年1月15日ごろムンバイから入り、インドとスリランカで100食食べ終わるまでこの2国から出ない、1回の食事＝1食と数える、と決めている。 [↗](https://github.com/Ayato-kosaka/live-streaming/issues/1404) `island-ops-0025`
 - 01-15 **インド企画「100食食べるまで出れません」**（本人） — インド企画「100食食べるまで出れません」は来年1月15日ごろ入国の予定で、内容はこれから皆で改良する。 `live-streaming:streams/2026/11/2026-11-29_2259_AaHIlPiYMdI.md` [↗](https://www.youtube.com/watch?v=AaHIlPiYMdI) `streams-h2-0317`
 - 05..2027-06 **2027年5〜6月は欧州へ（構想）**（本人） — 来年の5〜6月は欧州に行こうと思っている。フランスでパン修行、リアル桃鉄など。GW には配信で何か企画をやるつもり（本人の答え。予定であって決定ではない）。 `life-import セッションのチャット（第3回への音声の答え）` `hearing-0014`
@@ -203,7 +203,7 @@
 - 06..2027-09 **来年夏はスイス・仏・西・葡**（本人） — 来年夏の目標として、スイス・フランス・スペイン・ポルトガルを挙げた。 `live-streaming:streams/2026/10/2026-10-02_2159_2zJMCF5TfJ8.md` [↗](https://www.youtube.com/watch?v=2zJMCF5TfJ8) `streams-h2-0216`
 - 09..2027-11 **たこ焼きキッチンカーを来年秋に**（本人） — バス移動中の3時間近い作戦会議で、キッチンカーはたこ焼きを軸に（中身は甘い味・ウィンナー・ピザ風など）、来年の秋を目標にすると話した。 `live-streaming:streams/2026/11/2026-11-21_1853_A_cJ9CNM0G8.md` [↗](https://www.youtube.com/watch?v=A_cJ9CNM0G8) `live-streaming:streams/2026/11/2026-11-21_1853_A_cJ9CNM0G8.md` `streams-h2-0321`
 
-## アイデア（80）
+## アイデア（78）
 
 - 01-01 **長時間談笑配信を月1恒例に**（本人） — 年越しの長時間配信が大成功だったので、6時間ほどゆっくり話す配信を月1の恒例行事にしてもいいかも、と言った。 `live-streaming:streams/2026/01/2026-01-01_2159_K6OnRFxE6xg.md` [↗](https://www.youtube.com/watch?v=K6OnRFxE6xg) `streams-h1-0004`
 - 01-29 **ショートを1日60本AIで量産**（本人） — 令和ノートがSora 2でショートを1日60本作って伸ばした例を挙げ、自分もインパクトのあるショートの構成を練って1日60本作るのもありと話し、構成案を募集した。 `live-streaming:streams/2026/01/2026-01-29_2200_rey1OECAueU.md` [↗](https://www.youtube.com/watch?v=rey1OECAueU) `streams-h1-0066`
@@ -240,8 +240,6 @@
 - 11-27..2026-11-28 **あやと島の生活ゲーム化を検討**（本人） — あつまれ どうぶつの森の暮らしと Hay Day の生産チェーンを合わせ、本人が現実を旅し、視聴者は同じ島で暮らすゲームを島に作る構想を、本人が ChatGPT と話して起票した。実装は決まっておらず、制作費に見合うサイト・YouTube・ブログへの恩恵を本人は重視している。 [↗](https://github.com/Ayato-kosaka/live-streaming/issues/1466) [↗](https://github.com/Ayato-kosaka/live-streaming/issues/1466) `island-ops-0154`
 - 12-05 **あやと島の生活ゲーム化は仕様を検討中**（本人） — あやと島の生活ゲーム化は、仕様を検討している段階（2026-12-05 の本人の回答）。 `life-ops#139 comment 7446730745` `hearing-0007`
 - 12-31 **年末配信で年越しそばを打ちたい**（本人） — 年末配信で年越しそばを打ちたいと話した。 `live-streaming:streams/2026/04/2026-04-17_2115_xTRLyM9Pzxg.md` [↗](https://www.youtube.com/watch?v=xTRLyM9Pzxg) `streams-h1-0211`
-- 01-01 **元旦にジョージアでご来光**（本人） — 来年の元旦にジョージアでご来光を見る案が出た（いれば）。 `live-streaming:streams/2026/07/2026-07-26_1000_d8UwWnFhjwY.md` [↗](https://www.youtube.com/watch?v=d8UwWnFhjwY) `streams-h2-0077`
-- 2027 **来年はレンタカーで地図なし旅**（本人） — 来年はレンタカー旅をやりたい。条件は「Googleマップを見ない、紙の地図と高速の看板だけ」で、コメントを読み上げる助手席を募集する。 `live-streaming:streams/2026/09/2026-09-11_1940_kyzCpe5Znyk.md` [↗](https://www.youtube.com/watch?v=kyzCpe5Znyk) `streams-h2-0175`
 - 01 **インドでカレー100食チャレンジ**（本人） — 来年1月15日ごろからインドへ行き、インドカレー旅プロジェクトをやる。365日は長すぎるので「カレー100食チャレンジ」案に。ビリヤニはその練習。 `live-streaming:streams/2026/11/2026-11-16_2200_2EKBYEnv850.md` [↗](https://www.youtube.com/watch?v=2EKBYEnv850) `live-streaming:streams/2026/11/2026-11-16_2200_2EKBYEnv850.md` `streams-h2-0304`
 - 05 **来年のGW案（リアル桃鉄・欧州歩き）**（本人） — 来年のゴールデンウィーク案として、居場所当てアプリ・リアル桃鉄、イタリア・スイス・フランス歩きを挙げた。5月11日には毎年GWの過酷さを更新する（砂漠横断など）とも話した。 `live-streaming:streams/2026/05/2026-05-08_1302_TFiFG8lrcpA.md` [↗](https://www.youtube.com/watch?v=TFiFG8lrcpA) `live-streaming:streams/2026/05/2026-05-11_2200_IjcyQPvmdeI.md` `streams-h1-0248`
 - 日付不明 **月報を仕事・趣味・居住で分けたい**（本人） — 月報の2025年と2026年の行の間に、仕事・趣味・居住で分けたい、目標と達成具合も、というメモがある。 `drive:人生管理/月報#row26` `drive-sheets-0064`

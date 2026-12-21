@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 人生アーカイブを archive/<YYYY>/ に置く・読む。決まりは governance/life-archive.md。
 #
-#   tools/lifelog/archive.sh publish <work-dir> <YYYY>
-#       <work-dir> の作業結果を archive/<YYYY>/ に置く。
+#   tools/lifelog/archive.sh publish <work-dir> <YYYY|life>
+#       <work-dir> の作業結果を archive/<YYYY>/ に置く（life は生まれてからの通史 archive/life/）。
 #         <work-dir>/ledger/*        源ごとの ledger・coverage・questions、merged.jsonl、resolve.json
 #         <work-dir>/review/**       全体版の成果物（private を含む）       → sealed/review/ に暗号化して置く
 #         <work-dir>/README.md       その年の源の一覧と入口                    → archive/<YYYY>/README.md
@@ -37,7 +37,7 @@ seal_one() {
 
 publish() {
   local work=${1:?} year=${2:?}
-  [[ "$year" =~ ^[0-9]{4}$ ]] || usage
+  [[ "$year" =~ ^([0-9]{4}|life)$ ]] || usage
   [[ -f "$work/ledger/merged.jsonl" ]] || { echo "error: $work/ledger/merged.jsonl がありません" >&2; exit 1; }
   local root="$DIR/archive/$year" sealed="$DIR/archive/$year/sealed"
   mkdir -p "$sealed"

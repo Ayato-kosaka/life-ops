@@ -33,7 +33,8 @@ life-ops/
 ├── tools/               # 道具層：スキルや Actions から共通で呼ぶ自動化コード
 │   └── <tool>/          # 1ツール1ディレクトリ（README.md 必須。例 gdrive/ sealbox/ lifelog/）
 ├── archive/             # 記録層：人生アーカイブ（年ごと。公開版は平文、それ以外は暗号化）
-│   └── <YYYY>/          # review/ ledger/ sealed/（決まりは governance/life-archive.md）
+│   ├── <YYYY>/          # review/ ledger/ sealed/（決まりは governance/life-archive.md）
+│   └── life/            # 生まれてからの通史（年ごとの取り込みより前。形は <YYYY>/ と同じ）
 ├── CLAUDE.md            # AIエージェント向けの運用ルール（通知・公開リポジトリの注意）
 ├── .claude/skills/      # Claude Code スキル（1スキル1ディレクトリ、SKILL.md が入口）
 └── .github/             # GitHub Actions（workflows/ と再利用部品の actions/）
@@ -51,7 +52,7 @@ life-ops/
 | `prompts/` | AI運用プロンプト | — | 随時改善 |
 | `templates/` | 各種テンプレート | — | 随時改善 |
 | `tools/` | 複数のスキル・ワークフローから使う汎用コード（例：`gdrive/`） | 特定のスキル専用のコード（→ そのスキルのディレクトリ） | 随時改善 |
-| `archive/` | 過去の出来事を出典つきで復元したレコードと、年の成果物（`tools/lifelog/archive.sh publish` が置く） | 元データ（→ Drive）、`public-check` を通らない平文 | 年ごとに追記・作り直し（履歴は git が持つ） |
+| `archive/` | 過去の出来事を出典つきで復元したレコードと、年の成果物・生まれてからの通史（`tools/lifelog/archive.sh publish` が置く） | 元データ（→ Drive）、`public-check` を通らない平文 | 年ごとに追記・作り直し（履歴は git が持つ） |
 | `.claude/skills/` | スキルの手順（SKILL.md）と、そのスキル専用のテンプレート・スクリプト | 業務データ・個人情報（→ Google Drive） | 随時改善 |
 | `.github/` | ワークフロー、再利用できる composite action | — | 随時改善 |
 

@@ -14,7 +14,7 @@ on:
         type: choice
         options: [open, copy-to-drive]
       year:
-        description: 年（archive/<YYYY>）
+        description: 年（archive/<YYYY>）か、生まれてからの通史 life（archive/life）
         required: true
       paths:
         description: open するファイル（sealed/ からの相対パス。空白区切り・glob 可。空なら全部）
@@ -46,7 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s globstar nullglob
-          [[ "$IN_YEAR" =~ ^[0-9]{4}$ ]] || { echo "::error::year は 4 桁の年"; exit 1; }
+          [[ "$IN_YEAR" =~ ^([0-9]{4}|life)$ ]] || { echo "::error::year は 4 桁の年か life"; exit 1; }
           SB="node tools/sealbox/sealbox.mjs"
           T="$RUNNER_TEMP"
           tools/sealbox/fetch-key.sh "$T/sealbox.pem"

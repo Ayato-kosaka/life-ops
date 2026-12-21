@@ -21,7 +21,7 @@
 | 年末に続いているもの・決まっている予定 | `review/handover-2027.md` | `sealed/review/handover-2027.md.sealed` |
 | 音声で一年を振り返るためのプロンプト | `review/reflection-prompt.md` | `sealed/review/reflection-prompt.md.sealed` |
 | 本人の振り返り 第 1 回（12/18）の整理・記録との照合 | `review/reflection-1.md` | `sealed/review/reflection-1.md.sealed` |
-| 振り返りの第 2 回（続き）に渡すプロンプト | `review/reflection-prompt-2.md` | `sealed/review/reflection-prompt-2.md.sealed` |
+| 振り返りの第 2 回（最後の回。2027 年の目標まで）に渡すプロンプト | `review/reflection-prompt-2.md` | `sealed/review/reflection-prompt-2.md.sealed` |
 | 材料の濃さ（空白） | `review/gaps.md` | — |
 | 居場所・源どうしの食い違い・本人に聞くこと・知識の候補 | — | `sealed/review/places.md` `contradictions.md` `questions.md` `knowledge-candidates.md`（各 `.sealed`） |
 | レコード | `ledger/public.jsonl` | `sealed/ledger/merged.jsonl.sealed`・源ごとの ledger |

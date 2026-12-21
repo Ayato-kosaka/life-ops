@@ -5,7 +5,7 @@
 - 経緯と本人の確認: life-ops#153
 - 2026 年は [`archive/2026/`](../2026/)
 
-対象は **1998-12〜2025-12-31**。本人の確認はまだ受けていない（2026-12-21 時点）。
+対象は **1998-12〜2025-12-31**。2026-12-21 に本人の確認を受け、その答え（源 `hearing`）で直してある。
 
 ## どこから読むか
 
@@ -16,7 +16,7 @@
 | 経歴（学び・仕事・作ったもの・配信・身についた力） | `review/career.md` | `sealed/review/career.md.sealed` |
 | 人生を管理するうえで大事なこと（コンセプト・人生の設計・価値観・やりたいこと・続け方） | `review/profile.md` | `sealed/review/profile.md.sealed`（健康・人との距離・お金の方針を含む） |
 | 材料の濃さ（空白） | `review/gaps.md` | `sealed/review/gaps.md.sealed` |
-| 本人に確かめること | — | `sealed/review/questions.md.sealed` |
+| 本人に確かめること（答えが出たものと、まだ開いているもの） | — | `sealed/review/questions.md.sealed` |
 | レコード | `ledger/public.jsonl` | `sealed/ledger/merged.jsonl.sealed`・源ごとの ledger |
 
 - 公開版には、学校名・会社名・住んだ建物や地区・実家の場所・生年月日と、健康・家族・恋愛・内面・お金のことを書いていない。
@@ -31,5 +31,6 @@
 | `gmail-late` | Gmail | 2021〜2025 | 105 |
 | `github-past` | GitHub のリポジトリ（MeetUpEnglish・Spelieve・なにこれ・なに食べよ）と、life-ops の 2026 年の記録のうち過去を語ったもの | 2019〜2025 | 132 |
 | `streams-2425` | 配信の議事録（live-streaming） | 2024-10〜2025-12 | 263 |
+| `hearing` | 確認ページへの本人の答え（2026-12-21） | 1998〜2025 | 29 |
 
-統合後は 798 件（公開 591・非公開 178・秘密 29）。統合の判定は `ledger/resolve.json`。
+統合後は 827 件（公開 607・非公開 190・秘密 30）。統合の判定は `ledger/resolve.json`。

@@ -89,7 +89,10 @@
     ["hearing-0014", "diary-3023"],
     ["gmail-late-0002", "diary-4013"],
     ["gmail-early-0033", "diary-0018"],
-    ["gmail-early-0024", "diary-0016"]
+    ["gmail-early-0024", "diary-0016"],
+    ["streams-2425-0262", "hearing-0030"],
+    ["hearing-0030", "drive-life-0010"],
+    ["hearing-0030", "drive-life-0012"]
   ],
   "keep_apart": [
     ["drive-life-0002", "github-past-0076"],

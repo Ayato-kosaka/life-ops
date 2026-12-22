@@ -14,7 +14,7 @@
 | 2017 | 一般入試で大学に入学（情報工学）。コンビニの深夜バイト [L1998-45131985] [hearing-0020] [gmail-early-0028] |
 | 2018〜2019 | アプリ作りにはまり、IT が得意と分かる。音楽をやめる [streams-2425-0010] [drive-life-0242] [hearing-0012] |
 | 2019 | 8 月 MeetUpEnglish を仲間と作り始める。9 月 GitHub を使い始める。12 月 開発が止まる [github-past-0001] [gmail-early-0050] [L1998-79283cd2] |
-| 2020 | 卒業研究（自然言語で知識グラフに問い合わせる）。MeetUpEnglish を Web で公開。9 月ごろ バイクで四国一周。11 月 簿記 2 級 [drive-life-0163] [gmail-early-0072] [streams-2425-0011] [hearing-0013] [hearing-0025] |
+| 2020 | 卒業研究（自然言語で知識グラフに問い合わせる）。MeetUpEnglish を Web で公開。バイクで四国一周。11 月 簿記 2 級 [drive-life-0163] [gmail-early-0072] [streams-2425-0011] [hearing-0013] [hearing-0025] |
 | 2021 | 4 月 新卒で IT コンサルティングの会社に入る [L1998-14e5f9ae] |
 | 2022 | 3 月 Spelieve を作り始める。8 月 v1.0。10 月 週単位のイテレーションで人生を管理し始める。12 月 ストアの開発者登録 [L1998-e52e2491] [github-past-0020] [drive-life-0086] [gmail-late-0027] [gmail-late-0028] |
 | 2023 | 1 月 Spelieve v2.0。春〜夏 ホテルを転々とするリモートワーク。投資家探しとクラウドファンディング。12 月 人生のコンセプト「お腹が一杯食べれる世の中にする」[github-past-0029] [drive-life-0249] [drive-life-0185] [gmail-late-0032] [drive-life-0190] |

@@ -60,7 +60,9 @@ jobs:
           elif [[ -z "$IN_PATHS" ]]; then
             files=("$src"/**/*.sealed)
           else
-            for p in $IN_PATHS; do
+            # パターンはここで広げない（nullglob だと、リポジトリの直下に合うものが無いパターンが消える）
+            read -ra pats <<< "$IN_PATHS"
+            for p in "${pats[@]}"; do
               [[ "$p" != *..* && "$p" != /* ]] || { echo "::error::paths に .. や絶対パスは使えません"; exit 1; }
               files+=("$src"/$p)
             done

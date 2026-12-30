@@ -29,7 +29,7 @@ life-ops/
 │   ├── platform/        # 外部サービスの事業体要件・決済レール
 │   ├── health/          # 自分に合った続け方・回復の型
 │   └── life/            # 人生の設計・経歴と身についた力
-├── prompts/             # 実行層：生成AIに渡す運用プロンプト（朝会・夕会・週報 等）
+├── prompts/             # 実行層：生成AIに渡す運用プロンプト（年の振り返り 等。朝会は .claude/skills/daily-morning/）
 ├── templates/           # 型層：Issue・決定記録などのテンプレート
 ├── tools/               # 道具層：スキルや Actions から共通で呼ぶ自動化コード
 │   └── <tool>/          # 1ツール1ディレクトリ（README.md 必須。例 gdrive/ sealbox/ lifelog/）

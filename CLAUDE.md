@@ -82,6 +82,7 @@ Claude Code（クラウド）のセッションには Google の認証情報を�
 
 ## スキル
 
+- `.claude/skills/daily-morning/` — 毎朝の日次朝会（前日の Issue の処理 → 情報収集 → 日次目標の Issue の作成 → 通知）
 - `.claude/skills/invoice/` — 請求書PDFの作成 → Google Drive 保存 → 通知
 - `.claude/skills/home-server/` — 常設PC（Ubuntu 24.04）の初期設定・点検・軽量化
 - `.claude/skills/flight-search/` — Chrome で Skyscanner と航空会社の公式サイトを見て航空券を調べる

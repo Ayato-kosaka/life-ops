@@ -11,7 +11,7 @@ SoT は GitHub Issues とし、このリポジトリには朝会・夕会・日�
 
 特に次のような運用を目指します。
 
-* 毎朝、今日やるタスクを対話形式で決める
+* 毎朝、AI が今日の目標の案を作り、本人は判断が必要なものだけを決める
 * 毎晩、今日の進捗・未完了・気づきを整理する
 * GitHub Issues をタスク管理の SoT として使う
 * 日報・週報・月報の内容を GitHub Issues に紐づける
@@ -49,33 +49,19 @@ GitHub Issues を SoT にする
 * ラベル設計
 * プロンプト改善メモ
 
-ChatGPT Web UI は対話に使う
+朝会は AI が非同期で行う
 
-毎朝、ChatGPT Web UI にこのリポジトリ内の朝会プロンプトのURLを渡し、次のように依頼します。
-
-この内容で朝会しましょう。
-GitHub Issues を SoT として、今日やるタスクを対話形式で決めたいです。
-
-朝会の中で、生成 AI には以下を依頼します。
-
-* 直近の日報 Issue を探す
-* 未完了 Issue を確認する
-* 今日やる候補を出す
-* Must / Should / Could に分ける
-* 仕事・生活・趣味・回復のバランスを見る
-* 対話しながら今日のタスクを調整する
-* 最後に GitHub Issue として作成しやすい形式で出力する
+毎朝、Claude Code の定期タスクが `.claude/skills/daily-morning/` の手順で朝会を行います。
+AI が情報を集め、「YYYY-MM-DD 日次目標」の Issue を作成して本人に通知します。本人は、答えたいときだけ Issue にコメントします。
 
 想定フロー
 
 朝会
 
-1. ChatGPT Web UI を開く
-2. prompts/morning.md のURLを貼る
-3. 「この内容で朝会しましょう」と依頼する
-4. AI が直近の日報・未完了 Issue・今日の候補を確認する
-5. 対話しながら今日やることを決める
-6. 最後に、今日の朝会結果を GitHub Issue として作成する
+1. AI が前回の日次 Issue のコメントを処理し、クローズする
+2. AI がセッション・Issue・カレンダーなどを確認し、今日の目標を決める
+3. AI が今日の日次 Issue を作成し、本人に通知する
+4. 本人は、必要なものだけ判断し、答えたいときだけコメントする
 
 夕会
 
@@ -114,7 +100,7 @@ GitHub Issues を SoT として、今日やるタスクを対話形式で決め�
 ├── tools/               # 道具層：スキルや Actions から共通で呼ぶ自動化コード（gdrive・sealbox・lifelog 等）
 ├── archive/             # 記録層：人生アーカイブ（年ごとの総括・年表・レコード。公開しないものは暗号化）
 ├── CLAUDE.md            # AIエージェント向けの運用ルール（通知の方法など）
-├── .claude/skills/      # Claude Code スキル（invoice：請求書作成、flight/bus/hostel-search：旅程の価格調査 等）
+├── .claude/skills/      # Claude Code スキル（daily-morning：日次朝会、invoice：請求書作成、flight/bus/hostel-search：旅程の価格調査 等）
 └── .github/             # GitHub Actions（github-message：Bot によるメッセージ代行／gdrive／archive）
 ```
 

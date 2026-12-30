@@ -900,6 +900,26 @@
   [
    "whatsapp-0056",
    "streams-h2-0177"
+  ],
+  [
+   "hearing-0074",
+   "streams-h2-0338"
+  ],
+  [
+   "hearing-0071",
+   "hearing-0047"
+  ],
+  [
+   "hearing-0063",
+   "hearing-0032"
+  ],
+  [
+   "hearing-0064",
+   "hearing-0039"
+  ],
+  [
+   "hearing-0075",
+   "hearing-0039"
   ]
  ],
  "keep_apart": [
@@ -1837,6 +1857,7 @@
   "streams-h2-0340",
   "streams-h2-0345",
   "work-technorocky-0489",
-  "hearing-0032"
+  "hearing-0032",
+  "hearing-0063"
  ]
 }

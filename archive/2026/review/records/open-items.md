@@ -47,7 +47,7 @@
 - 11-28 **予習の会・インド企画を島に出す**（本人） — 巻き込みの対策として、次の国の前後に予習の会を開く、インド旅のコンセプトとギリシャの予定をあやと島に出す、料理は予習してから作る、を挙げた。 `live-streaming:streams/2026/11/2026-11-28_2001_Al2BOIKF7Ns.md` [↗](https://www.youtube.com/watch?v=Al2BOIKF7Ns) `streams-h2-0336`
 - 12-02 **6月の滞在に向けシェンゲン日数を検証**（本人） — 6/16〜25の滞在を合法に確保するため、出入国実績・今後の予定・在留資格を整理して公式計算機で90/180日を検証し、GW・5月の欧州滞在を調整する必要がある。本人の欧州の住居・会社計画は未定。 [↗](https://github.com/Ayato-kosaka/life-ops/issues/136) [↗](https://github.com/Ayato-kosaka/life-ops/issues/136) `lifeops-issues-0448`
 
-## 予定（71）
+## 予定（73）
 
 - 2026 **3か月ごとに振り返って道を定める**（本人） — 勝ちの方向はまだ正直見えていないとし、探り探りで3か月ごとに振り返りをして進むべき道を定めると書いた。 `drive:人生管理/年報#2026` `drive-sheets-0017`
 - 01-23 **ジョージアはあと半年で出る**（本人） — ジョージアは1年いられるが、去年7月ごろ来たのであと半年ほどで出ないといけない。次の国は決めていない。旅行はもう面倒だと話した。 `live-streaming:streams/2026/01/2026-01-23_2159_egwcxcu7YYw.md` [↗](https://www.youtube.com/watch?v=egwcxcu7YYw) `streams-h1-0053`
@@ -107,11 +107,13 @@
 - 09-09 **北欧のあとはカレー修行の旅**（本人） — 北欧のあとはアルバニア、その後インド・スリランカ・ネパールのカレー修行の旅をすると話した。 `live-streaming:streams/2026/09/2026-09-09_2203_l5ODV6hfCLQ.md` [↗](https://www.youtube.com/watch?v=l5ODV6hfCLQ) `streams-h2-0169`
 - 09-26 **来年夏にスウェーデン第2弾**（本人） — 来年夏にスウェーデン第2弾（北欧の他の国も）をやると話した。 `live-streaming:streams/2026/09/2026-09-26_1958_fuNbxQyO2Sw.md` [↗](https://www.youtube.com/watch?v=fuNbxQyO2Sw) `streams-h2-0203`
 - 11-19 **プロジェクトの順番を整理**（本人） — 進行中のプロジェクトを、バルカン旅→ルーマニア→東ヨーロッパ、次にインドのカレー旅、さらに先にノマドキッチンカー（ヨーロッパ一周）と整理した。 `live-streaming:streams/2026/11/2026-11-19_2200_KjB_aBsTIf0.md` [↗](https://www.youtube.com/watch?v=KjB_aBsTIf0) `streams-h2-0313`
+- 11-21..2026-12-05 **ブカレストに約2週間滞在（予定）**（本人） — ソフィアの後、11/21前後にブカレストへ移り12/5まで約2週間滞在する仮置き。11/19の優先手配はブカレストのSIMと宿で、宿は本人が手配する。予約・到着の実績はこの源に無い。 [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) `lifeops-issues-0441`
 - 11-24 **年末24時間配信は登録者次第**（本人） — 登録者2000人（あと約25人）を前に、年末の24時間配信とギリシャ行きは「皆さんの頑張り次第」と話した。 `live-streaming:streams/2026/11/2026-11-24_2203_vXYYLJy1Uyc.md` [↗](https://www.youtube.com/watch?v=vXYYLJy1Uyc) `streams-h2-0325`
 - 11-26 **12/30までにアテネ、1月にインドへ**（本人） — 11/26時点の前提：スプリトの後、海岸沿いに南下して12/30までにギリシャ（アテネ）入り。11/20に1/10アテネ直行・1/11ムンバイ着を仮置きで了承したが、その後ムンバイ着は最早1/8以降可と改めて指定し、1/8発（1/9着）の乗継便が推奨された。ムンバイは1/22まで（会う予定あり）、1/23にゴアへ。購入は未実施。 [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) [↗](https://github.com/Ayato-kosaka/life-ops/issues/126) `lifeops-issues-0442`
 - 12 **マイクはセルビアで買う**（本人） — 2000人記念のマイクはセルビアで買うと話した。 `live-streaming:streams/2026/12/2026-12-04_2200_NecEObN9ZA0.md` [↗](https://www.youtube.com/watch?v=NecEObN9ZA0) `streams-h2-0349`
 - 12-02 **応援所（/tip）を公開する**（本人） — 12/2 時点で、応援所のページは公開前で、サイトのメニューからはまだリンクしていないと書いている。 `gmail:thread/1a235583b6888582` `gmail-0059`
 - 12-05 **キッチンカーは水面下で進めている**（本人） — キッチンカーは水面下で進めている。まだ先なので、ゆっくり考えている（2026-12-05 の本人の回答）。 `life-ops#139 comment 7446730745` `hearing-0006`
+- 12-06 **セルビア（ベオグラード）へ移動予定** — 本人は12-02に「12/5からセルビアのベオグラードの導線を繋げて」と言い、滞在の表ではセルビアの開始を12-06（予定の日）としている。 `repo:live-streaming/site/content/stays.ts#L228` `island-ops-0050`
 - 12-07 **ChatGPT の音声で一年を振り返る**（本人） — 今年の振り返りを ChatGPT の音声チャットでやりたい。今年の中身を定量的に並べ、業界標準のカウンセリング兼ブレインストーミング兼振り返りができるプロンプトがほしい。振り返りは本人がやる（本人の答え）。 `life-import セッションのチャット（第3回への音声の答え）` `hearing-0031`
 - 12-31..2027-01-01 **年越し24時間配信をやりたい**（本人） — 年越しの24時間配信をやりたい（場所はルーマニアかクロアチア、のちにアテネ・ブドヴァ・ドブロヴニクも候補）。去年は6〜8時間、24時間配信は一昨年。 `live-streaming:streams/2026/10/2026-10-25_2201_KNgGbR0zdIc.md` [↗](https://www.youtube.com/watch?v=KNgGbR0zdIc) `live-streaming:streams/2026/10/2026-10-28_2202_la_OkustLkA.md` `streams-h2-0256`
 - 01-15 **2027年1月15日ごろムンバイからインドへ** — 企画書では、2027年1月15日ごろムンバイから入り、インドとスリランカで100食食べ終わるまでこの2国から出ない、1回の食事＝1食と数える、と決めている。 [↗](https://github.com/Ayato-kosaka/live-streaming/issues/1404) `island-ops-0025`
